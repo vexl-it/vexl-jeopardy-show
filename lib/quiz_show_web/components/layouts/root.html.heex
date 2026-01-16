@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" class="[scrollbar-gutter:stable]">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <.live_title default="Vexl Jeopardy" suffix=" · Quiz Show">
+      {assigns[:page_title]}
+    </.live_title>
+    <link phx-track-static rel="stylesheet" href={~p"/assets/app.css"} />
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/app.js"}>
+    </script>
+    
+<!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href={~p"/favicon.ico"} />
+    
+<!-- Progressive Web App -->
+    <link rel="manifest" href={~p"/manifest.json"} />
+    
+<!-- Apple-specific PWA meta tags for fullscreen -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Quiz Show" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    <link rel="apple-touch-icon" href={~p"/images/icon-192.png"} />
+    <link rel="apple-touch-icon" sizes="152x152" href={~p"/images/icon-192.png"} />
+    <link rel="apple-touch-icon" sizes="180x180" href={~p"/images/icon-192.png"} />
+    <link rel="apple-touch-icon" sizes="167x167" href={~p"/images/icon-192.png"} />
+    
+<!-- iOS fullscreen optimization -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="HandheldFriendly" content="true" />
+    <meta name="MobileOptimized" content="width" />
+    
+<!-- Meta tags for mobile optimization -->
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Join live quiz games and play along with your friends" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+  </head>
+  <body class="bg-black text-white antialiased">
+    {@inner_content}
+  </body>
+</html>

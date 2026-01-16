@@ -1,0 +1,74 @@
+[
+  {
+    "category": "History",
+    "text": "What year was the Bitcoin whitepaper published?",
+    "choices": [
+      "2007",
+      "2008",
+      "2009",
+      "2010"
+    ],
+    "answer": "2008",
+    "difficulty": "easy"
+  },
+  {
+    "category": "General",
+    "text": "What is Bitcoin's maximum supply?",
+    "choices": [
+      "19 million",
+      "20 million",
+      "21 million",
+      "22 million"
+    ],
+    "answer": "21 million",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Lightning",
+    "text": "When was the lightning whitepaper first published?",
+    "choices": [
+      "2014",
+      "2015",
+      "2016",
+      "2017"
+    ],
+    "answer": "2015",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "BIPs",
+    "text": "Establishing a standardized process for introducing and implementing improvements to Bitcoin, this foundational BIP lays out the proposal framework. Which BIP is it?",
+    "choices": [
+      "Bip 1",
+      "Bip 32",
+      "Bip 141",
+      "Bip 100"
+    ],
+    "answer": "Bip 1",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Cryptography",
+    "text": "What cryptographic hash function does Bitcoin use for mining?",
+    "choices": [
+      "SHA-1",
+      "SHA-256",
+      "MD5",
+      "RIPEMD-160"
+    ],
+    "answer": "SHA-256",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Technical",
+    "text": "What is the current Bitcoin block reward after the 2024 halving?",
+    "choices": [
+      "6.25 BTC",
+      "3.125 BTC",
+      "1.5625 BTC",
+      "12.5 BTC"
+    ],
+    "answer": "3.125 BTC",
+    "difficulty": "tough"
+  }
+]

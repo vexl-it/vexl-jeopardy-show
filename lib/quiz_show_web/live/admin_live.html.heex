@@ -1,0 +1,1596 @@
+<%= if @authenticated do %>
+  <!-- Admin Dashboard -->
+  <div class="min-h-screen bg-black p-4">
+    <div class="max-w-7xl mx-auto">
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-6 md:gap-0">
+        <div class="flex items-center gap-4">
+          <img src="/images/secondary-logo-white.svg" alt="Vexl Logo" class="h-16" />
+          <div>
+            <h1 class="text-3xl font-extrabold text-brand-yellow">Admin Panel</h1>
+            <p class="text-white/60">Manage games, categories, and questions</p>
+          </div>
+        </div>
+        <a
+          href="/"
+          class="bg-gray-600 text-white font-bold px-6 py-3 rounded-xl hover:bg-gray-700 transition-colors"
+        >
+          ← Back to Home
+        </a>
+      </div>
+      
+<!-- Navigation Tabs -->
+      <div class="mb-8">
+        <div class="flex flex-wrap gap-2 bg-gray-800 p-2 rounded-xl">
+          <button
+            phx-click="change_tab"
+            phx-value-tab="categories"
+            class={[
+              "px-6 py-3 rounded-lg font-bold transition-colors",
+              @current_tab == "categories" && "bg-brand-yellow text-black",
+              @current_tab != "categories" && "bg-transparent text-white hover:bg-gray-700"
+            ]}
+          >
+            📂 Categories
+          </button>
+          <button
+            phx-click="change_tab"
+            phx-value-tab="questions"
+            class={[
+              "px-6 py-3 rounded-lg font-bold transition-colors",
+              @current_tab == "questions" && "bg-brand-yellow text-black",
+              @current_tab != "questions" && "bg-transparent text-white hover:bg-gray-700"
+            ]}
+          >
+            ❓ Questions
+          </button>
+          <button
+            phx-click="change_tab"
+            phx-value-tab="games"
+            class={[
+              "px-6 py-3 rounded-lg font-bold transition-colors",
+              @current_tab == "games" && "bg-brand-yellow text-black",
+              @current_tab != "games" && "bg-transparent text-white hover:bg-gray-700"
+            ]}
+          >
+            🎮 Games
+          </button>
+          <button
+            phx-click="change_tab"
+            phx-value-tab="stats"
+            class={[
+              "px-6 py-3 rounded-lg font-bold transition-colors",
+              @current_tab == "stats" && "bg-brand-yellow text-black",
+              @current_tab != "stats" && "bg-transparent text-white hover:bg-gray-700"
+            ]}
+          >
+            📊 Statistics
+          </button>
+          <button
+            phx-click="change_tab"
+            phx-value-tab="settings"
+            class={[
+              "px-6 py-3 rounded-lg font-bold transition-colors",
+              @current_tab == "settings" && "bg-brand-yellow text-black",
+              @current_tab != "settings" && "bg-transparent text-white hover:bg-gray-700"
+            ]}
+          >
+            ⚙️ Settings
+          </button>
+          <button
+            phx-click="change_tab"
+            phx-value-tab="sounds"
+            class={[
+              "px-6 py-3 rounded-lg font-bold transition-colors",
+              @current_tab == "sounds" && "bg-brand-yellow text-black",
+              @current_tab != "sounds" && "bg-transparent text-white hover:bg-gray-700"
+            ]}
+          >
+            🔊 Sounds
+          </button>
+        </div>
+      </div>
+      
+<!-- Tab Content -->
+      <div class="bg-gray-800 rounded-2xl p-8 border-2 border-brand-yellow/30">
+        <%= case @current_tab do %>
+          <% "categories" -> %>
+            <div>
+              <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-brand-yellow">Categories</h2>
+                <button
+                  phx-click={JS.show(to: "#new-category-form")}
+                  class="bg-brand-yellow text-black font-bold px-6 py-2 rounded-lg hover:bg-[#fccd6c]/90 transition-colors"
+                >
+                  + Add Category
+                </button>
+              </div>
+              
+<!-- New Category Form (Hidden by default) -->
+              <div
+                id="new-category-form"
+                class="hidden mb-8 p-6 bg-black rounded-xl border-2 border-brand-yellow/50"
+              >
+                <h3 class="text-xl font-bold text-brand-yellow mb-4">Create New Category</h3>
+                <.form for={%{}} phx-submit="create_category" class="space-y-4">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-brand-yellow text-sm font-semibold mb-2">
+                        Category Name *
+                      </label>
+                      <input
+                        type="text"
+                        name="category[name]"
+                        placeholder="e.g., Bitcoin Basics"
+                        class="w-full px-4 py-3 bg-[#232323] border-2 border-brand-yellow/40 rounded-xl text-white placeholder-white/50 focus:border-brand-yellow focus:outline-none"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label class="block text-brand-yellow text-sm font-semibold mb-2">
+                        Position
+                      </label>
+                      <input
+                        type="number"
+                        name="category[position]"
+                        placeholder="Enter unique position"
+                        class="w-full px-4 py-3 bg-[#232323] border-2 border-brand-yellow/40 rounded-xl text-white placeholder-white/50 focus:border-brand-yellow focus:outline-none"
+                        min="0"
+                        required
+                      />
+                      <div class="mt-1 text-xs text-white/70">
+                        Taken positions: {@categories
+                        |> Enum.map(& &1.position)
+                        |> Enum.sort()
+                        |> Enum.join(", ")}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-brand-yellow text-sm font-semibold mb-2">
+                      Description *
+                    </label>
+                    <textarea
+                      name="category[description]"
+                      placeholder="Enter category description"
+                      rows="3"
+                      class="w-full px-4 py-3 bg-[#232323] border-2 border-brand-yellow/40 rounded-xl text-white placeholder-white/50 focus:border-brand-yellow focus:outline-none"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div class="mb-6">
+                    <label class="flex items-center gap-2 text-brand-yellow font-bold">
+                      <input
+                        type="checkbox"
+                        name="category[is_active]"
+                        value="true"
+                        checked="true"
+                        class="w-4 h-4 rounded border-brand-yellow/30 focus:ring-brand-yellow"
+                      /> Active
+                    </label>
+                  </div>
+
+                  <div class="flex space-x-3">
+                    <button
+                      type="submit"
+                      class="px-6 py-3 bg-brand-yellow text-black font-bold rounded-xl hover:bg-[#fccd6c]/90 transition-colors shadow-lg"
+                    >
+                      Create Category
+                    </button>
+                    <button
+                      type="button"
+                      phx-click={JS.hide(to: "#new-category-form")}
+                      class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-xl transition-colors shadow-lg"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </.form>
+              </div>
+
+              <%= if @categories == [] do %>
+                <div class="text-center py-12 bg-[#232323] rounded-xl border border-brand-yellow/30 mb-8">
+                  <div class="mb-4">
+                    <img
+                      src="/images/white-glasses.svg"
+                      alt="No Categories"
+                      class="h-16 mx-auto opacity-30"
+                    />
+                  </div>
+                  <p class="text-white/60 text-xl mb-2">No categories created yet</p>
+                  <p class="text-brand-yellow/60">
+                    Click "Add Category" to create your first category
+                  </p>
+                </div>
+              <% else %>
+                <table class="w-full bg-[#222] rounded-xl overflow-hidden shadow-lg">
+                  <thead>
+                    <tr class="bg-[#333] text-brand-yellow">
+                      <th
+                        class="py-3 px-4 text-left cursor-pointer select-none"
+                        phx-click="sort_categories"
+                        phx-value-column="name"
+                      >
+                        Name {get_sort_icon(@category_sort_by, "name", @category_sort_desc)}
+                      </th>
+                      <th
+                        class="py-3 px-4 text-center cursor-pointer select-none"
+                        phx-click="sort_categories"
+                        phx-value-column="status"
+                      >
+                        Status {get_sort_icon(@category_sort_by, "status", @category_sort_desc)}
+                      </th>
+                      <th
+                        class="py-3 px-4 text-center cursor-pointer select-none"
+                        phx-click="sort_categories"
+                        phx-value-column="game_ready"
+                      >
+                        Game Ready {get_sort_icon(
+                          @category_sort_by,
+                          "game_ready",
+                          @category_sort_desc
+                        )}
+                      </th>
+                      <th
+                        class="py-3 px-4 text-center cursor-pointer select-none"
+                        phx-click="sort_categories"
+                        phx-value-column="questions"
+                      >
+                        Questions {get_sort_icon(
+                          @category_sort_by,
+                          "questions",
+                          @category_sort_desc
+                        )}
+                      </th>
+                      <th
+                        class="py-3 px-4 text-center cursor-pointer select-none"
+                        phx-click="sort_categories"
+                        phx-value-column="difficulty"
+                      >
+                        Difficulty Distribution {get_sort_icon(
+                          @category_sort_by,
+                          "difficulty",
+                          @category_sort_desc
+                        )}
+                      </th>
+                      <th class="py-3 px-4 text-center">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <%= for category <- sort_categories(@categories, @category_sort_by, @category_sort_desc) do %>
+                      <tr class="border-b border-[#444] hover:bg-[#292929]">
+                        <td
+                          class="py-3 px-4 font-bold text-white cursor-pointer hover:underline"
+                          phx-click="expand_category"
+                          phx-value-category_id={category.id}
+                        >
+                          {category.name}
+                        </td>
+                        <td class="py-3 px-4 text-center">
+                          <button
+                            phx-click="toggle_category_active"
+                            phx-value-category_id={category.id}
+                            class={[
+                              "px-3 py-1 rounded-full text-sm font-bold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-yellow/50",
+                              if(category.is_active != false,
+                                do: "bg-green-500/20 text-green-400 hover:bg-green-600/30",
+                                else: "bg-red-500/20 text-red-400 hover:bg-red-600/30"
+                              )
+                            ]}
+                            title="Toggle Active/Inactive"
+                            type="button"
+                          >
+                            {if category.is_active != false, do: "Active", else: "Inactive"}
+                          </button>
+                        </td>
+                        <td class="py-3 px-4 text-center">
+                          <%= if Map.get(category, :game_ready, false) do %>
+                            <span class="text-2xl" title="Category is ready for a game">✅</span>
+                          <% else %>
+                            <span class="text-2xl" title="Category needs more questions">⚠️</span>
+                          <% end %>
+                        </td>
+                        <td class="py-3 px-4 text-center text-brand-yellow font-bold">
+                          {Map.get(category, :question_count, 0)}
+                        </td>
+                        <td class="py-3 px-4 text-center">
+                          <%= if Map.get(category, :difficulty_distribution) do %>
+                            <% diff = Map.get(category, :difficulty_distribution) %>
+                            <div class="flex gap-2 justify-center text-sm">
+                              <span class="text-green-400" title="Easy ($100, $200)">
+                                🟢 {diff.easy}
+                              </span>
+                              <span class="text-yellow-400" title="Medium ($300, $400)">
+                                🟡 {diff.medium}
+                              </span>
+                              <span class="text-red-400" title="Hard ($500)">🔴 {diff.hard}</span>
+                            </div>
+                          <% end %>
+                        </td>
+                        <td class="py-3 px-4 text-center">
+                          <button
+                            phx-click={JS.show(to: "#edit-category-#{category.id}")}
+                            class="text-brand-yellow font-bold mr-4 hover:underline"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            phx-click="delete_category"
+                            phx-value-category_id={category.id}
+                            data-confirm="Are you sure you want to delete this category? This cannot be undone."
+                            class="text-red-400 font-bold hover:underline"
+                          >
+                            Delete
+                          </button>
+                        </td>
+                      </tr>
+                      <%= if @expanded_category_id == category.id do %>
+                        <tr>
+                          <td colspan="6" class="bg-[#181818] px-4 py-3">
+                            <div>
+                              <div class="font-bold text-brand-yellow mb-2">
+                                Questions in this category:
+                              </div>
+                              <%= if Map.get(@category_questions, category.id, []) != [] do %>
+                                <ul class="list-disc ml-6">
+                                  <%= for question <- Map.get(@category_questions, category.id, []) do %>
+                                    <li class="text-white mb-1">
+                                      <span class={[
+                                        "inline-block w-4 h-4 rounded-full mr-2",
+                                        case question.difficulty do
+                                          d when d in [:easy, "easy"] -> "bg-green-400"
+                                          d when d in [:medium, "medium"] -> "bg-yellow-400"
+                                          _ -> "bg-red-400"
+                                        end
+                                      ]}>
+                                      </span>
+                                      {question.text}
+                                    </li>
+                                  <% end %>
+                                </ul>
+                              <% else %>
+                                <div class="text-gray-400">No questions in this category.</div>
+                              <% end %>
+                            </div>
+                          </td>
+                        </tr>
+                      <% end %>
+                      
+<!-- Edit Form (Hidden by default) -->
+                      <tr id={"edit-category-#{category.id}"} class="hidden">
+                        <td colspan="6" class="bg-[#181818] px-4 py-6">
+                          <h4 class="text-lg font-bold text-brand-yellow mb-4">Edit Category</h4>
+                          <.form for={%{}} phx-submit="update_category" class="space-y-4">
+                            <input type="hidden" name="category_id" value={category.id} />
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                              <div>
+                                <label class="block text-brand-yellow text-sm font-semibold mb-2">
+                                  Category Name *
+                                </label>
+                                <input
+                                  type="text"
+                                  name="category[name]"
+                                  value={category.name}
+                                  class="w-full px-4 py-3 bg-[#232323] border-2 border-brand-yellow/40 rounded-xl text-white focus:border-brand-yellow focus:outline-none"
+                                  required
+                                />
+                              </div>
+                              <div>
+                                <label class="block text-brand-yellow text-sm font-semibold mb-2">
+                                  Position
+                                </label>
+                                <input
+                                  type="number"
+                                  name="category[position]"
+                                  value={category.position}
+                                  class="w-full px-4 py-3 bg-[#232323] border-2 border-brand-yellow/40 rounded-xl text-white focus:border-brand-yellow focus:outline-none"
+                                  min="0"
+                                  required
+                                />
+                                <div class="mt-1 text-xs text-white/70">
+                                  Other taken positions: {@categories
+                                  |> Enum.reject(&(&1.id == category.id))
+                                  |> Enum.map(& &1.position)
+                                  |> Enum.sort()
+                                  |> Enum.join(", ")}
+                                </div>
+                              </div>
+                            </div>
+
+                            <div>
+                              <label class="block text-brand-yellow text-sm font-semibold mb-2">
+                                Description
+                              </label>
+                              <textarea
+                                name="category[description]"
+                                rows="2"
+                                class="w-full px-4 py-3 bg-[#232323] border-2 border-brand-yellow/40 rounded-xl text-white focus:border-brand-yellow focus:outline-none"
+                              ><%= category.description %></textarea>
+                            </div>
+
+                            <div class="mb-4">
+                              <label class="flex items-center gap-2 text-brand-yellow font-bold">
+                                <input
+                                  type="checkbox"
+                                  name="category[is_active]"
+                                  value="true"
+                                  checked={category.is_active != false}
+                                  class="w-4 h-4 rounded border-brand-yellow/30 focus:ring-brand-yellow"
+                                /> Active
+                              </label>
+                            </div>
+
+                            <div class="flex space-x-3">
+                              <button
+                                type="submit"
+                                class="px-4 py-2 bg-brand-yellow text-black font-bold rounded-lg hover:bg-[#fccd6c]/90 transition-colors"
+                              >
+                                Update Category
+                              </button>
+                              <button
+                                type="button"
+                                phx-click={JS.hide(to: "#edit-category-#{category.id}")}
+                                class="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-lg transition-colors"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          </.form>
+                        </td>
+                      </tr>
+                    <% end %>
+                  </tbody>
+                </table>
+              <% end %>
+              
+<!-- Refresh Button -->
+              <div class="mt-8 text-center">
+                <button
+                  phx-click="load_data"
+                  class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-xl transition-colors"
+                >
+                  🔄 Refresh Categories
+                </button>
+              </div>
+            </div>
+          <% "questions" -> %>
+            <div>
+              <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-brand-yellow">Questions</h2>
+                <button
+                  phx-click="open_add_question_modal"
+                  class="bg-brand-yellow text-black font-bold px-6 py-2 rounded-lg hover:bg-[#fccd6c]/90 transition-colors"
+                >
+                  + Add Question
+                </button>
+              </div>
+              
+<!-- Questions Table -->
+              <div class="overflow-x-auto">
+                <table class="w-full bg-[#222] rounded-xl overflow-hidden shadow-lg mb-8">
+                  <thead>
+                    <tr class="bg-[#333] text-brand-yellow text-sm font-extrabold">
+                      <th class="py-2 px-2 text-left align-middle w-2/6">Question</th>
+                      <th class="py-2 px-2 text-left align-middle w-1/6">Category</th>
+                      <th class="py-2 px-2 text-center align-middle w-1/12">Difficulty</th>
+                      <th class="py-2 px-2 text-center align-middle w-1/12">Value</th>
+                      <th class="py-2 px-1 text-center align-middle w-1/12" title="Usage Count">
+                        🔢
+                      </th>
+                      <th class="py-2 px-1 text-center align-middle w-1/12" title="Rating">⭐</th>
+                      <th class="py-2 px-1 text-center align-middle w-1/12" title="Votes">🗳️</th>
+                      <th class="py-2 px-1 text-center align-middle w-1/12" title="Final Jeopardy">
+                        🏆
+                      </th>
+                      <th class="py-2 px-1 text-center align-middle w-1/12" title="Rate">👍/👎</th>
+                      <th class="py-2 px-1 text-center align-middle w-1/12" title="Actions">⋮</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <%= for {question, idx} <- Enum.with_index(@questions) do %>
+                      <tr class={"border-b border-[#444] #{if rem(idx, 2) == 0, do: "bg-[#232323]", else: "bg-[#181818]"} hover:bg-[#292929] min-h-[48px]"}>
+                        <td class="py-2 px-2 text-white align-middle text-sm font-medium max-w-[220px] break-words whitespace-pre-line">
+                          {question.text}
+                        </td>
+                        <td class="py-2 px-2 text-gray-300 align-middle">
+                          <select
+                            class="bg-[#333] text-white rounded px-1 py-1 border border-brand-yellow/30 focus:border-brand-yellow focus:outline-none text-xs"
+                            phx-change="update_question_category"
+                            phx-value-question_id={question.id}
+                          >
+                            <%= for category <- @categories do %>
+                              <option
+                                value={category.id}
+                                selected={category.id == question.category_id}
+                              >
+                                {category.name}
+                              </option>
+                            <% end %>
+                          </select>
+                        </td>
+                        <td class="py-2 px-2 text-center align-middle">
+                          <span class={"inline-block px-2 py-1 rounded-full text-xs font-bold #{
+                            case question.difficulty do
+                              :easy -> "bg-green-500/20 text-green-400"
+                              "easy" -> "bg-green-500/20 text-green-400"
+                              :medium -> "bg-yellow-500/20 text-yellow-400"
+                              "medium" -> "bg-yellow-500/20 text-yellow-400"
+                              :hard -> "bg-red-500/20 text-red-400"
+                              "hard" -> "bg-red-500/20 text-red-400"
+                              _ -> "bg-gray-500/20 text-gray-400"
+                            end
+                          }"}>
+                            {question.difficulty}
+                          </span>
+                        </td>
+                        <td class="py-2 px-2 text-center text-brand-yellow font-bold align-middle text-xs">
+                          {get_dollar_value_by_difficulty(question.difficulty)}
+                        </td>
+                        <td class="py-2 px-1 text-center text-brand-yellow font-bold align-middle text-xs">
+                          {question.usage_count || 0}
+                        </td>
+                        <td class="py-2 px-1 text-center text-brand-yellow font-bold align-middle text-xs">
+                          {if question.rating,
+                            do: :erlang.float_to_binary(question.rating, decimals: 1),
+                            else: "-"}
+                        </td>
+                        <td class="py-2 px-1 text-center text-brand-yellow font-bold align-middle text-xs">
+                          {question.rating_count || 0}
+                        </td>
+                        <td class="py-2 px-1 text-center align-middle text-2xl">
+                          {if question.is_final_jeopardy, do: "🏆", else: ""}
+                        </td>
+                        <td class="py-2 px-1 text-center align-middle">
+                          <div class="flex justify-center gap-1">
+                            <button
+                              phx-click="rate_question"
+                              phx-value-question_id={question.id}
+                              phx-value-rating="up"
+                              disabled={Map.get(@voted_questions, question.id, false)}
+                              class={"text-sm #{if Map.get(@voted_questions, question.id, false), do: "opacity-50", else: "hover:text-green-400"}"}
+                            >
+                              👍
+                            </button>
+                            <button
+                              phx-click="rate_question"
+                              phx-value-question_id={question.id}
+                              phx-value-rating="down"
+                              disabled={Map.get(@voted_questions, question.id, false)}
+                              class={"text-sm #{if Map.get(@voted_questions, question.id, false), do: "opacity-50", else: "hover:text-red-400"}"}
+                            >
+                              👎
+                            </button>
+                          </div>
+                        </td>
+                        <td class="py-2 px-1 text-center align-middle">
+                          <button
+                            phx-click="open_edit_question_modal"
+                            phx-value-question_id={question.id}
+                            class="text-brand-yellow font-bold mr-4 hover:underline"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            phx-click="confirm_delete_question"
+                            phx-value-question_id={question.id}
+                            class="text-red-400 font-bold hover:underline"
+                          >
+                            Delete
+                          </button>
+                        </td>
+                      </tr>
+                    <% end %>
+                  </tbody>
+                </table>
+              </div>
+              
+<!-- Refresh Button -->
+              <div class="mt-8 text-center">
+                <button
+                  phx-click="load_data"
+                  class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-xl transition-colors"
+                >
+                  🔄 Refresh Questions
+                </button>
+              </div>
+            </div>
+          <% "games" -> %>
+            <div>
+              <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-brand-yellow flex items-center gap-2">
+                  <img src="/images/white-glasses.svg" alt="Games" class="h-7" /> Game Management
+                </h2>
+                <button
+                  disabled
+                  class="px-6 py-3 bg-gray-500 text-gray-300 font-bold rounded-xl cursor-not-allowed opacity-50 shadow-lg"
+                  title="Game creation is currently disabled"
+                >
+                  + Create Game
+                </button>
+              </div>
+              
+<!-- Games List -->
+              <%= if @games == [] do %>
+                <div class="text-center py-12 bg-[#232323] rounded-xl border border-brand-yellow/30">
+                  <div class="mb-4">
+                    <img
+                      src="/images/white-glasses.svg"
+                      alt="No Games"
+                      class="h-16 mx-auto opacity-30"
+                    />
+                  </div>
+                  <p class="text-white/60 text-xl mb-2">No games created yet</p>
+                  <p class="text-brand-yellow/60">Click "Create Game" to start your first game</p>
+                </div>
+              <% else %>
+                <div class="overflow-x-auto">
+                  <table class="w-full bg-[#222] rounded-xl overflow-hidden shadow-lg">
+                    <thead>
+                      <tr class="bg-[#333] text-brand-yellow">
+                        <th class="py-3 px-4 text-left">Game Code</th>
+                        <th class="py-3 px-4 text-center">Status</th>
+                        <th class="py-3 px-4 text-center">Players</th>
+                        <th class="py-3 px-4 text-center">Host</th>
+                        <th class="py-3 px-4 text-center">Created</th>
+                        <th class="py-3 px-4 text-center">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <%= for game <- @games do %>
+                        <tr class="border-b border-[#444] hover:bg-[#292929]">
+                          <td class="py-3 px-4 font-bold text-white">
+                            <div class="flex items-center gap-2">
+                              <span class="text-2xl font-mono tracking-wider">{game.code}</span>
+                              <button
+                                phx-click="view_game_details"
+                                phx-value-game_id={game.id}
+                                class="text-brand-yellow hover:underline text-sm"
+                                title="View Details"
+                              >
+                                🔍
+                              </button>
+                            </div>
+                          </td>
+                          <td class="py-3 px-4 text-center">
+                            <span class={[
+                              "px-3 py-1 rounded-full text-sm font-bold",
+                              game.status == :waiting && "bg-yellow-500/20 text-yellow-400",
+                              game.status == :in_progress && "bg-green-500/20 text-green-400",
+                              game.status == :finished && "bg-gray-500/20 text-gray-400"
+                            ]}>
+                              {case game.status do
+                                :waiting -> "Waiting"
+                                :in_progress -> "In Progress"
+                                :finished -> "Finished"
+                                _ -> "Unknown"
+                              end}
+                            </span>
+                          </td>
+                          <td class="py-3 px-4 text-center text-brand-yellow font-bold">
+                            {Map.get(game, :player_count, 0)}
+                          </td>
+                          <td class="py-3 px-4 text-center text-white">
+                            {String.slice(game.host_id, 0, 8)}...
+                          </td>
+                          <td class="py-3 px-4 text-center text-white/70 text-sm">
+                            {Calendar.strftime(game.created_at, "%Y-%m-%d %H:%M")}
+                          </td>
+                          <td class="py-3 px-4 text-center">
+                            <div class="flex justify-center gap-2">
+                              <%= if game.status == :waiting do %>
+                                <button
+                                  phx-click="start_game"
+                                  phx-value-game_id={game.id}
+                                  class="px-3 py-1 bg-green-600 hover:bg-green-700 text-white font-bold text-sm rounded transition-colors"
+                                  title="Start Game"
+                                >
+                                  ▶️
+                                </button>
+                              <% end %>
+
+                              <%= if game.status == :in_progress do %>
+                                <button
+                                  phx-click="pause_game"
+                                  phx-value-game_id={game.id}
+                                  class="px-3 py-1 bg-yellow-600 hover:bg-yellow-700 text-white font-bold text-sm rounded transition-colors"
+                                  title="Pause Game"
+                                >
+                                  ⏸️
+                                </button>
+                                <button
+                                  phx-click="end_game"
+                                  phx-value-game_id={game.id}
+                                  data-confirm="Are you sure you want to end this game?"
+                                  class="px-3 py-1 bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded transition-colors"
+                                  title="End Game"
+                                >
+                                  ⏹️
+                                </button>
+                              <% end %>
+
+                              <button
+                                phx-click="confirm_delete_game"
+                                phx-value-game_id={game.id}
+                                class="px-3 py-1 bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded transition-colors"
+                                title="Delete Game"
+                              >
+                                🗑️
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      <% end %>
+                    </tbody>
+                  </table>
+                </div>
+                
+<!-- Refresh Button -->
+                <div class="mt-8 text-center">
+                  <button
+                    phx-click="load_data"
+                    class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-xl transition-colors"
+                  >
+                    🔄 Refresh Games
+                  </button>
+                </div>
+              <% end %>
+            </div>
+          <% "stats" -> %>
+            <div>
+              <h2 class="text-2xl font-bold text-brand-yellow mb-6 flex items-center gap-2">
+                <img src="/images/white-glasses.svg" alt="Statistics" class="h-7" />
+                System Statistics
+              </h2>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <div class="bg-black p-6 rounded-xl border border-brand-yellow/30">
+                  <h3 class="text-brand-yellow font-bold mb-2">Total Games</h3>
+                  <p class="text-3xl font-bold text-white">{Map.get(@stats, :total_games, 0)}</p>
+                  <p class="text-sm text-white/60">All time</p>
+                </div>
+
+                <div class="bg-black p-6 rounded-xl border border-brand-yellow/30">
+                  <h3 class="text-brand-yellow font-bold mb-2">Active Games</h3>
+                  <p class="text-3xl font-bold text-green-400">
+                    {Map.get(@stats, :active_games, 0)}
+                  </p>
+                  <p class="text-sm text-white/60">Currently running</p>
+                </div>
+
+                <div class="bg-black p-6 rounded-xl border border-brand-yellow/30">
+                  <h3 class="text-brand-yellow font-bold mb-2">Finished Games</h3>
+                  <p class="text-3xl font-bold text-gray-400">
+                    {Map.get(@stats, :finished_games, 0)}
+                  </p>
+                  <p class="text-sm text-white/60">Completed</p>
+                </div>
+
+                <div class="bg-black p-6 rounded-xl border border-brand-yellow/30">
+                  <h3 class="text-brand-yellow font-bold mb-2">Total Players</h3>
+                  <p class="text-3xl font-bold text-blue-400">
+                    {Map.get(@stats, :total_players, 0)}
+                  </p>
+                  <p class="text-sm text-white/60">Across all games</p>
+                </div>
+
+                <div class="bg-black p-6 rounded-xl border border-brand-yellow/30">
+                  <h3 class="text-brand-yellow font-bold mb-2">Categories</h3>
+                  <p class="text-3xl font-bold text-purple-400">
+                    {Map.get(@stats, :total_categories, 0)}
+                  </p>
+                  <p class="text-sm text-white/60">Question categories</p>
+                </div>
+
+                <div class="bg-black p-6 rounded-xl border border-brand-yellow/30">
+                  <h3 class="text-brand-yellow font-bold mb-2">Questions</h3>
+                  <p class="text-3xl font-bold text-orange-400">
+                    {Map.get(@stats, :total_questions, 0)}
+                  </p>
+                  <p class="text-sm text-white/60">In question bank</p>
+                </div>
+              </div>
+              
+<!-- Performance Metrics -->
+              <div class="bg-[#232323] rounded-xl p-6 border border-brand-yellow/30 mb-8">
+                <h3 class="text-xl font-bold text-brand-yellow mb-4">System Performance</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <p class="text-white/60 text-sm">Average Players per Game</p>
+                    <p class="text-2xl font-bold text-white">
+                      <%= if Map.get(@stats, :total_games, 0) > 0 do %>
+                        {Float.round(
+                          Map.get(@stats, :total_players, 0) / Map.get(@stats, :total_games, 1),
+                          1
+                        )}
+                      <% else %>
+                        0
+                      <% end %>
+                    </p>
+                  </div>
+                  <div>
+                    <p class="text-white/60 text-sm">Game Completion Rate</p>
+                    <p class="text-2xl font-bold text-white">
+                      <%= if Map.get(@stats, :total_games, 0) > 0 do %>
+                        {Float.round(
+                          Map.get(@stats, :finished_games, 0) / Map.get(@stats, :total_games, 1) *
+                            100,
+                          1
+                        )}%
+                      <% else %>
+                        0%
+                      <% end %>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-center">
+                <button
+                  phx-click="load_data"
+                  class="bg-brand-yellow text-black font-bold px-6 py-3 rounded-xl hover:bg-[#fccd6c]/90 transition-colors"
+                >
+                  🔄 Refresh Statistics
+                </button>
+              </div>
+            </div>
+          <% "settings" -> %>
+            <div>
+              <h2 class="text-2xl font-bold text-brand-yellow mb-6 flex items-center gap-2">
+                <img src="/images/white-glasses.svg" alt="Settings" class="h-7" /> Game Settings
+              </h2>
+
+              <div class="space-y-8">
+                <!-- Game Configuration -->
+                <div class="bg-[#232323] rounded-xl p-6 border border-brand-yellow/30">
+                  <h3 class="text-xl font-bold text-brand-yellow mb-4">Game Configuration</h3>
+                  <.form for={%{}} phx-submit="save_settings" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <label class="block text-brand-yellow font-bold mb-2">
+                          Categories per Round
+                        </label>
+                        <input
+                          type="number"
+                          name="settings[categories_per_round]"
+                          min="2"
+                          max="6"
+                          value={Map.get(@game_settings, :categories_per_round, 4)}
+                          class="w-full bg-[#333] text-white rounded-lg px-4 py-3 border border-brand-yellow/30 focus:border-brand-yellow focus:outline-none"
+                        />
+                        <p class="text-white/60 text-sm mt-1">
+                          Number of categories shown per game round (2-6)
+                        </p>
+                      </div>
+                      <div>
+                        <label class="block text-brand-yellow font-bold mb-2">
+                          Questions per Category
+                        </label>
+                        <input
+                          type="number"
+                          name="settings[questions_per_category]"
+                          min="2"
+                          max="6"
+                          value={Map.get(@game_settings, :questions_per_category, 5)}
+                          class="w-full bg-[#333] text-white rounded-lg px-4 py-3 border border-brand-yellow/30 focus:border-brand-yellow focus:outline-none"
+                        />
+                        <p class="text-white/60 text-sm mt-1">
+                          Number of questions per category (2-6)
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <label class="block text-brand-yellow font-bold mb-2">
+                          Answer Time (seconds)
+                        </label>
+                        <input
+                          type="number"
+                          name="settings[answer_time]"
+                          min="10"
+                          max="60"
+                          value={Map.get(@game_settings, :answer_time, 30)}
+                          class="w-full bg-[#333] text-white rounded-lg px-4 py-3 border border-brand-yellow/30 focus:border-brand-yellow focus:outline-none"
+                        />
+                        <p class="text-white/60 text-sm mt-1">
+                          Time allowed for audience to answer (10-60 seconds)
+                        </p>
+                      </div>
+                      <div>
+                        <label class="block text-brand-yellow font-bold mb-2">
+                          Final Jeopardy Time (seconds)
+                        </label>
+                        <input
+                          type="number"
+                          name="settings[final_jeopardy_time]"
+                          min="30"
+                          max="120"
+                          value={Map.get(@game_settings, :final_jeopardy_time, 60)}
+                          class="w-full bg-[#333] text-white rounded-lg px-4 py-3 border border-brand-yellow/30 focus:border-brand-yellow focus:outline-none"
+                        />
+                        <p class="text-white/60 text-sm mt-1">
+                          Time allowed for Final Jeopardy answers (30-120 seconds)
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="space-y-4">
+                      <div>
+                        <label class="flex items-center gap-2 text-brand-yellow font-bold">
+                          <input
+                            type="checkbox"
+                            name="settings[use_random_final_jeopardy]"
+                            value="true"
+                            checked={Map.get(@game_settings, :use_random_final_jeopardy, true)}
+                            class="w-4 h-4 rounded border-brand-yellow/30 focus:ring-brand-yellow"
+                          /> Use Random Final Jeopardy
+                        </label>
+                        <p class="text-white/60 text-sm mt-1 ml-6">
+                          Automatically select a random Final Jeopardy question
+                        </p>
+                      </div>
+
+                      <div>
+                        <label class="flex items-center gap-2 text-brand-yellow font-bold">
+                          <input
+                            type="checkbox"
+                            name="settings[show_audience_leaderboard]"
+                            value="true"
+                            checked={Map.get(@game_settings, :show_audience_leaderboard, true)}
+                            class="w-4 h-4 rounded border-brand-yellow/30 focus:ring-brand-yellow"
+                          /> Show Audience Leaderboard
+                        </label>
+                        <p class="text-white/60 text-sm mt-1 ml-6">
+                          Display leaderboard for audience participants
+                        </p>
+                      </div>
+
+                      <div>
+                        <label class="flex items-center gap-2 text-brand-yellow font-bold">
+                          <input
+                            type="checkbox"
+                            name="settings[allow_audience_participation]"
+                            value="true"
+                            checked={Map.get(@game_settings, :allow_audience_participation, true)}
+                            class="w-4 h-4 rounded border-brand-yellow/30 focus:ring-brand-yellow"
+                          /> Allow Audience Participation
+                        </label>
+                        <p class="text-white/60 text-sm mt-1 ml-6">
+                          Enable audience members to answer questions
+                        </p>
+                      </div>
+                    </div>
+
+                    <%= unless Map.get(@game_settings, :use_random_final_jeopardy, true) do %>
+                      <div>
+                        <label class="block text-brand-yellow font-bold mb-2">
+                          Final Jeopardy Category
+                        </label>
+                        <select
+                          name="settings[final_jeopardy_category]"
+                          class="w-full bg-[#333] text-white rounded-lg px-4 py-3 border border-brand-yellow/30 focus:border-brand-yellow focus:outline-none"
+                        >
+                          <option value="">Select a category</option>
+                          <%= for category <- @categories do %>
+                            <option
+                              value={category.id}
+                              selected={
+                                category.id == Map.get(@game_settings, :final_jeopardy_category)
+                              }
+                            >
+                              {category.name}
+                            </option>
+                          <% end %>
+                        </select>
+                        <p class="text-white/60 text-sm mt-1">
+                          Choose specific category for Final Jeopardy
+                        </p>
+                      </div>
+                    <% end %>
+
+                    <div class="flex justify-end space-x-3">
+                      <button
+                        type="button"
+                        phx-click="reset_settings"
+                        data-confirm="Are you sure you want to reset all settings to default values?"
+                        class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-xl transition-colors"
+                      >
+                        Reset to Defaults
+                      </button>
+                      <button
+                        type="submit"
+                        class="px-6 py-3 bg-brand-yellow text-black font-bold rounded-xl hover:bg-[#fccd6c]/90 transition-colors"
+                      >
+                        Save Settings
+                      </button>
+                    </div>
+                  </.form>
+                </div>
+                
+<!-- System Configuration -->
+                <div class="bg-[#232323] rounded-xl p-6 border border-brand-yellow/30">
+                  <h3 class="text-xl font-bold text-brand-yellow mb-4">System Configuration</h3>
+                  <div class="space-y-4">
+                    <div>
+                      <h4 class="text-brand-yellow font-bold mb-2">Database Status</h4>
+                      <div class="bg-[#333] p-4 rounded-lg">
+                        <p class="text-white/80 mb-2">
+                          Mnesia Database: <span class="text-green-400 font-bold">Online</span>
+                        </p>
+                        <p class="text-white/60 text-sm">
+                          Data is stored in local tables and will be lost on restart.
+                          Run
+                          <code class="bg-[#444] px-2 py-1 rounded text-brand-yellow">
+                            mix seed
+                          </code>
+                          after restart to reload questions.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h4 class="text-brand-yellow font-bold mb-2">Quick Actions</h4>
+                      <div class="flex flex-wrap gap-3">
+                        <button
+                          phx-click="seed_database"
+                          data-confirm="This will reload all questions from the JSON file. Continue?"
+                          class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors"
+                        >
+                          🔄 Reseed Database
+                        </button>
+                        <button
+                          phx-click="clear_all_games"
+                          data-confirm="This will delete ALL games and their data. This cannot be undone. Continue?"
+                          class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg transition-colors"
+                        >
+                          🗑️ Clear All Games
+                        </button>
+                        <button
+                          phx-click="export_statistics"
+                          class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg transition-colors"
+                        >
+                          📊 Export Statistics
+                        </button>
+                        <button
+                          phx-click="save_current_database"
+                          data-confirm="This will backup current database and export all questions to JSON file. Continue?"
+                          class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg transition-colors"
+                        >
+                          💾 Save Current Database
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h4 class="text-brand-yellow font-bold mb-2">Load Custom Data</h4>
+                      <p class="text-white/70 text-sm mb-4">
+                        Select and load any JSON file from priv/data as seed data. This will clear existing questions and load the selected file.
+                      </p>
+                      <div class="bg-[#333] p-4 rounded-lg space-y-4">
+                        <div>
+                          <label class="block text-white/80 text-sm mb-2">
+                            Select JSON File: ({length(@available_json_files)} available)
+                          </label>
+                          <form phx-change="select_json_file" class="mb-4">
+                            <select
+                              name="file"
+                              value={@selected_json_file}
+                              class="w-full bg-[#444] text-white px-3 py-2 rounded border border-brand-yellow/40 focus:border-brand-yellow focus:outline-none"
+                            >
+                              <option value="">-- Select a JSON file --</option>
+                              <%= for filename <- @available_json_files do %>
+                                <option value={filename} selected={filename == @selected_json_file}>
+                                  {filename}
+                                </option>
+                              <% end %>
+                            </select>
+                          </form>
+                        </div>
+
+                        <%= if @selected_json_file != "" do %>
+                          <div class="bg-[#444] p-3 rounded border border-brand-yellow/20">
+                            <p class="text-white/80 text-sm">
+                              <span class="text-brand-yellow font-bold">Selected:</span>
+                              {Path.join(["priv", "data", @selected_json_file])}
+                            </p>
+                          </div>
+                        <% end %>
+
+                        <div class="flex gap-3">
+                          <button
+                            phx-click="load_selected_json"
+                            data-confirm="This will clear ALL existing questions and categories, then load the selected JSON file. This cannot be undone. Continue?"
+                            disabled={@selected_json_file == ""}
+                            class={[
+                              "px-4 py-2 font-bold rounded-lg transition-colors",
+                              if @selected_json_file != "" do
+                                "bg-orange-600 hover:bg-orange-700 text-white cursor-pointer"
+                              else
+                                "bg-gray-600 text-gray-400 cursor-not-allowed"
+                              end
+                            ]}
+                          >
+                            📥 Load Selected File
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+<!-- Application Info -->
+                <div class="bg-[#232323] rounded-xl p-6 border border-brand-yellow/30">
+                  <h3 class="text-xl font-bold text-brand-yellow mb-4">
+                    Application Information
+                  </h3>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <p class="text-white/60">Application Version</p>
+                      <p class="text-white font-bold">3.0.1</p>
+                    </div>
+                    <div>
+                      <p class="text-white/60">Elixir Version</p>
+                      <p class="text-white font-bold">{System.version()}</p>
+                    </div>
+                    <div>
+                      <p class="text-white/60">OTP Version</p>
+                      <p class="text-white font-bold">{System.otp_release()}</p>
+                    </div>
+                    <div>
+                      <p class="text-white/60">Node Name</p>
+                      <p class="text-white font-bold">{Node.self()}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% "sounds" -> %>
+            <div>
+              <h2 class="text-2xl font-bold text-brand-yellow mb-6 flex items-center gap-2">
+                🔊 Sound Controls
+              </h2>
+              
+<!-- Final Jeopardy Music Controls -->
+              <div class="bg-[#232323] rounded-xl p-6 border border-brand-yellow/30">
+                <h3 class="text-xl font-bold text-brand-yellow mb-4">Final Jeopardy Music</h3>
+                <p class="text-white/70 mb-6">
+                  Control the Final Jeopardy background music (finalround.mp3)
+                </p>
+
+                <div class="flex flex-wrap gap-4 items-center">
+                  <button
+                    id="play-final-music-btn"
+                    phx-hook="SoundControls"
+                    data-action="play"
+                    data-sound="finalround"
+                    class="bg-green-600 text-white font-bold px-6 py-3 rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2"
+                  >
+                    ▶️ Play Final Jeopardy Music
+                  </button>
+
+                  <button
+                    id="stop-final-music-btn"
+                    phx-hook="SoundControls"
+                    data-action="stop"
+                    data-sound="finalround"
+                    class="bg-red-600 text-white font-bold px-6 py-3 rounded-lg hover:bg-red-700 transition-colors flex items-center gap-2"
+                  >
+                    ⏹️ Stop Music
+                  </button>
+
+                  <div class="flex items-center gap-2 text-white">
+                    <label for="volume-control" class="text-sm">Volume:</label>
+                    <input
+                      id="volume-control"
+                      type="range"
+                      min="0"
+                      max="1"
+                      step="0.1"
+                      value="0.8"
+                      class="w-24"
+                      phx-hook="SoundControls"
+                      data-action="volume"
+                      data-sound="finalround"
+                    />
+                    <span id="volume-display" class="text-sm text-brand-yellow w-8">80%</span>
+                  </div>
+                </div>
+
+                <div class="mt-4 p-4 bg-gray-700 rounded-lg">
+                  <div class="flex items-center gap-2 text-sm text-white/60">
+                    <div id="music-status" class="font-mono">Status: Stopped</div>
+                    <div class="ml-auto">
+                      <span class="text-brand-yellow">File:</span> /musicandsounds/finalround.mp3
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+<!-- Future Sound Effects Section -->
+              <div class="mt-6 bg-[#232323] rounded-xl p-6 border border-brand-yellow/30 opacity-50">
+                <h3 class="text-xl font-bold text-brand-yellow mb-4">Other Sound Effects</h3>
+                <p class="text-white/50">
+                  Additional sound controls will be added here in future versions.
+                </p>
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="p-4 bg-gray-700/50 rounded-lg">
+                    <div class="text-white/50 font-bold">Board Fill Sound</div>
+                    <div class="text-white/30 text-sm">Coming soon...</div>
+                  </div>
+                  <div class="p-4 bg-gray-700/50 rounded-lg">
+                    <div class="text-white/50 font-bold">Question Reveal</div>
+                    <div class="text-white/30 text-sm">Coming soon...</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+  
+<!-- Question Add/Edit Modal -->
+  <%= if @modal_open do %>
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70">
+      <div class="bg-[#222] rounded-xl shadow-2xl p-8 max-w-lg w-full relative">
+        <button
+          class="absolute top-4 right-4 text-brand-yellow text-2xl font-bold hover:text-white"
+          phx-click="close_modal"
+        >
+          ×
+        </button>
+        <h3 class="text-2xl font-bold mb-6 text-brand-yellow">
+          {if @editing_question, do: "Edit Question", else: "Add Question"}
+        </h3>
+
+        <.form
+          for={%{}}
+          phx-submit="save_question"
+          phx-change="question_form_change"
+          class="space-y-4"
+        >
+          <div class="mb-4">
+            <label class="block text-brand-yellow font-bold mb-2">Question Text</label>
+            <textarea
+              name="question[text]"
+              class="w-full bg-[#333] text-white rounded-lg px-4 py-3 border border-brand-yellow/30 focus:border-brand-yellow focus:outline-none"
+              placeholder="Enter the question text"
+              rows="3"
+            ><%= Map.get(@question_form, "text", "") %></textarea>
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-brand-yellow font-bold mb-2">Answer</label>
+            <input
+              type="text"
+              name="question[answer]"
+              value={Map.get(@question_form, "answer", "")}
+              class="w-full bg-[#333] text-white rounded-lg px-4 py-3 border border-brand-yellow/30 focus:border-brand-yellow focus:outline-none"
+              placeholder="Enter the correct answer"
+            />
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-brand-yellow font-bold mb-2">Category</label>
+            <select
+              name="question[category_id]"
+              class="w-full bg-[#333] text-white rounded-lg px-4 py-3 border border-brand-yellow/30 focus:border-brand-yellow focus:outline-none"
+            >
+              <option value="">Select a category</option>
+              <%= for category <- @categories do %>
+                <option
+                  value={category.id}
+                  selected={category.id == Map.get(@question_form, "category_id", "")}
+                >
+                  {category.name}
+                </option>
+              <% end %>
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-brand-yellow font-bold mb-2">Difficulty</label>
+            <select
+              name="question[difficulty]"
+              class="w-full bg-[#333] text-white rounded-lg px-4 py-3 border border-brand-yellow/30 focus:border-brand-yellow focus:outline-none"
+            >
+              <%= for difficulty <- ["easy", "moderate", "medium", "tough", "hard"] do %>
+                <option
+                  value={difficulty}
+                  selected={difficulty == Map.get(@question_form, "difficulty", "easy")}
+                >
+                  {String.capitalize(difficulty)}
+                </option>
+              <% end %>
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label class="flex items-center gap-2 text-brand-yellow font-bold">
+              <input
+                type="checkbox"
+                name="question[is_final_jeopardy]"
+                value="true"
+                checked={Map.get(@question_form, "is_final_jeopardy", false)}
+                class="w-4 h-4 rounded border-brand-yellow/30 focus:ring-brand-yellow"
+              /> Final Jeopardy Question
+            </label>
+          </div>
+
+          <div class="mb-4">
+            <label class="flex items-center gap-2 text-brand-yellow font-bold">
+              <input
+                type="checkbox"
+                name="question[is_active]"
+                value="true"
+                checked={Map.get(@question_form, "is_active", true)}
+                class="w-4 h-4 rounded border-brand-yellow/30 focus:ring-brand-yellow"
+              /> Active
+            </label>
+          </div>
+
+          <div class="mb-6">
+            <label class="block text-brand-yellow font-bold mb-2">
+              Choices (optional, for multiple choice)
+            </label>
+            <div class="space-y-2">
+              <% choices = Map.get(@question_form, "choices", [""]) %>
+              <% choices = if is_list(choices), do: choices, else: [""] %>
+              <%= for {choice, idx} <- Enum.with_index(choices) do %>
+                <div class="flex gap-2">
+                  <input
+                    type="text"
+                    name={"question[choices][#{idx}]"}
+                    value={choice}
+                    phx-blur="update_choice"
+                    phx-value-index={idx}
+                    class="flex-1 bg-[#333] text-white rounded-lg px-4 py-3 border border-brand-yellow/30 focus:border-brand-yellow focus:outline-none"
+                    placeholder={"Choice #{idx + 1}"}
+                  />
+                  <%= if length(choices) > 1 do %>
+                    <button
+                      type="button"
+                      phx-click="remove_choice"
+                      phx-value-index={idx}
+                      class="text-red-400 font-bold px-2 hover:text-red-300 transition-colors"
+                    >
+                      ×
+                    </button>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+            <button
+              type="button"
+              phx-click="add_choice"
+              class="mt-2 bg-[#5d7763] text-white font-bold px-4 py-2 rounded-lg hover:bg-[#5d7763]/90 transition-colors"
+            >
+              + Add Choice
+            </button>
+          </div>
+
+          <div class="flex justify-end">
+            <button
+              type="submit"
+              class="bg-brand-yellow text-black font-bold px-6 py-3 rounded-lg hover:bg-[#fccd6c]/90 transition-colors"
+            >
+              Save Question
+            </button>
+          </div>
+        </.form>
+      </div>
+    </div>
+  <% end %>
+  
+<!-- Delete Question Confirmation Modal -->
+  <%= if @delete_question_id do %>
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70">
+      <div class="bg-[#222] rounded-xl shadow-2xl p-8 max-w-md w-full relative">
+        <h3 class="text-2xl font-bold mb-6 text-brand-yellow">Delete Question</h3>
+        <p class="text-white mb-8">
+          Are you sure you want to delete this question? This cannot be undone.
+        </p>
+        <div class="flex gap-4 justify-end">
+          <button
+            phx-click="cancel_delete"
+            class="bg-[#5d7763] text-white font-bold px-6 py-3 rounded-lg hover:bg-[#5d7763]/90 transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            phx-click="delete_question"
+            phx-value-question_id={@delete_question_id}
+            class="bg-red-600 text-white font-bold px-6 py-3 rounded-lg hover:bg-red-700 transition-colors"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  <% end %>
+  
+<!-- Game Details Modal -->
+  <%= if @selected_game do %>
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70">
+      <div class="bg-[#222] rounded-xl shadow-2xl p-8 max-w-2xl w-full relative max-h-[90vh] overflow-y-auto">
+        <button
+          class="absolute top-4 right-4 text-brand-yellow text-2xl font-bold hover:text-white"
+          phx-click="close_game_details"
+        >
+          ×
+        </button>
+        <h3 class="text-2xl font-bold mb-6 text-brand-yellow">
+          Game Details - {@selected_game.code}
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div class="bg-[#333] p-4 rounded-lg">
+            <h4 class="text-brand-yellow font-bold mb-2">Game Info</h4>
+            <div class="space-y-2 text-sm">
+              <div>
+                <span class="text-white/60">Status:</span>
+                <span class="text-white font-bold">{@selected_game.status}</span>
+              </div>
+              <div>
+                <span class="text-white/60">Round:</span>
+                <span class="text-white font-bold">{@selected_game.round}</span>
+              </div>
+              <div>
+                <span class="text-white/60">Host ID:</span>
+                <span class="text-white font-bold">{@selected_game.host_id}</span>
+              </div>
+              <div>
+                <span class="text-white/60">Created:</span>
+                <span class="text-white font-bold">
+                  {Calendar.strftime(@selected_game.created_at, "%Y-%m-%d %H:%M:%S")}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[#333] p-4 rounded-lg">
+            <h4 class="text-brand-yellow font-bold mb-2">Settings</h4>
+            <div class="space-y-2 text-sm">
+              <div>
+                <span class="text-white/60">Answer Time:</span>
+                <span class="text-white font-bold">
+                  {Map.get(@selected_game.settings, :answer_time, 30)}s
+                </span>
+              </div>
+              <div>
+                <span class="text-white/60">Show Leaderboard:</span>
+                <span class="text-white font-bold">
+                  {if Map.get(@selected_game.settings, :show_audience_leaderboard, true),
+                    do: "Yes",
+                    else: "No"}
+                </span>
+              </div>
+              <div>
+                <span class="text-white/60">Audience Participation:</span>
+                <span class="text-white font-bold">
+                  {if Map.get(@selected_game.settings, :allow_audience_participation, true),
+                    do: "Enabled",
+                    else: "Disabled"}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+<!-- Players List -->
+        <div class="mb-6">
+          <h4 class="text-brand-yellow font-bold mb-4">
+            Players ({length(@selected_game.players)})
+          </h4>
+          <%= if @selected_game.players == [] do %>
+            <p class="text-white/60 text-center py-4">No players have joined yet</p>
+          <% else %>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <%= for player <- @selected_game.players do %>
+                <div class="bg-[#333] p-3 rounded-lg flex items-center gap-3">
+                  <div class="h-10 w-10 rounded-full bg-brand-yellow/20 flex items-center justify-center">
+                    <img src={"/images/#{player.avatar}"} alt="Avatar" class="h-8 w-8" />
+                  </div>
+                  <div class="flex-1">
+                    <div class="text-white font-bold">{player.name}</div>
+                    <div class="text-white/60 text-sm">
+                      Score: {player.score} | Role: {player.role}
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+        
+<!-- Current Question Info -->
+        <%= if @selected_game.current_question do %>
+          <div class="mb-6">
+            <h4 class="text-brand-yellow font-bold mb-4">Current Question</h4>
+            <div class="bg-[#333] p-4 rounded-lg">
+              <div class="text-white font-bold mb-2">
+                {@selected_game.current_question.categoryName}
+              </div>
+              <div class="text-white/80">{@selected_game.current_question.question.text}</div>
+              <div class="text-white/60 text-sm mt-2">
+                Value: {Map.get(@selected_game.current_question.question, :value, "N/A")}
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+        <div class="flex justify-end">
+          <button
+            phx-click="close_game_details"
+            class="bg-gray-600 text-white font-bold px-6 py-3 rounded-lg hover:bg-gray-700 transition-colors"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  <% end %>
+  
+<!-- Delete Game Confirmation Modal -->
+  <%= if @delete_game_id do %>
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70">
+      <div class="bg-[#222] rounded-xl shadow-2xl p-8 max-w-md w-full relative">
+        <h3 class="text-2xl font-bold mb-6 text-brand-yellow">Delete Game</h3>
+        <p class="text-white mb-8">
+          Are you sure you want to delete this game? This will remove all associated data and cannot be undone.
+        </p>
+        <div class="flex gap-4 justify-end">
+          <button
+            phx-click="cancel_delete_game"
+            class="bg-[#5d7763] text-white font-bold px-6 py-3 rounded-lg hover:bg-[#5d7763]/90 transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            phx-click="delete_game"
+            phx-value-game_id={@delete_game_id}
+            class="bg-red-600 text-white font-bold px-6 py-3 rounded-lg hover:bg-red-700 transition-colors"
+          >
+            Delete Game
+          </button>
+        </div>
+      </div>
+    </div>
+  <% end %>
+<% else %>
+  <!-- Admin Authentication -->
+  <div class="min-h-screen bg-black flex items-center justify-center p-4">
+    <div class="bg-[#333333] p-8 rounded-lg shadow-lg max-w-md w-full">
+      <div class="flex justify-center mb-8">
+        <img src="/images/secondary-logo-white.svg" alt="Vexl Logo" class="h-16" />
+      </div>
+      <h2 class="text-2xl font-bold mb-6 text-brand-yellow text-center">Admin Access</h2>
+
+      <.form for={%{}} id="form" phx-submit="authenticate" class="space-y-4">
+        <div>
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter Admin Password"
+            value={@password}
+            class="w-full bg-[#28332a] text-white p-3 rounded-lg border border-brand-yellow/30 focus:border-brand-yellow focus:outline-none"
+            autofocus
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full bg-brand-yellow text-black font-bold py-3 rounded-lg hover:bg-[#fccd6c]/90 transition-colors"
+        >
+          Access Admin Panel
+        </button>
+      </.form>
+
+      <div class="mt-6 text-center">
+        <a href="/" class="text-brand-yellow hover:underline">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,775 @@
+<div class="min-h-screen bg-black p-4 md:p-8">
+  <div class="max-w-7xl mx-auto">
+    <%= if @current_game==nil do %>
+      <!-- Game Creation Form -->
+      <div class="min-h-screen bg-black flex items-center justify-center p-4">
+        <div class="bg-black p-6 sm:p-10 rounded-2xl shadow-2xl border-2 border-brand-yellow/30 max-w-md w-full flex flex-col items-center">
+          <img src="/images/secondary-logo-white.svg" alt="Vexl Logo" class="h-16 sm:h-20 mb-4" />
+          <div class="text-xs text-brand-yellow/50 mb-2">Host Dashboard</div>
+          <img
+            src="/images/default-avatar.png"
+            alt="Vexl Avatar"
+            class="h-20 w-20 sm:h-24 sm:w-24 mb-6 sm:mb-8 shadow-lg"
+          />
+
+          <div class="w-full flex flex-col gap-6 sm:gap-8">
+            <div>
+              <.form for={%{}} phx-submit="create_game" class="space-y-4">
+                <div>
+                  <label class="block text-brand-yellow text-sm font-semibold mb-2">
+                    Host Password
+                  </label>
+                  <input
+                    type="password"
+                    name="host_password"
+                    placeholder="Enter host password"
+                    class="w-full bg-black text-white text-lg px-4 sm:px-5 py-4 sm:py-5 rounded-xl border-2 border-brand-yellow/40 focus:border-brand-yellow focus:outline-none mb-4 sm:mb-5 shadow-inner touch-manipulation"
+                    required
+                  />
+                  <button
+                    type="submit"
+                    disabled={@creating_game}
+                    class="w-full bg-brand-yellow text-black font-extrabold text-lg sm:text-xl py-4 sm:py-5 rounded-xl hover:bg-yellow-400 transition-all duration-200 shadow-lg touch-manipulation active:scale-95 border-2 border-brand-yellow disabled:opacity-50"
+                  >
+                    {if @creating_game, do: "🎮 Creating Game...", else: "🎮 Create New Game"}
+                  </button>
+                </div>
+              </.form>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% else %>
+      <%= if @game_status==:waiting do %>
+        <!-- Host Setup Screen (React-style) -->
+        <div class="min-h-screen bg-black p-8">
+          <div class="max-w-7xl mx-auto">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-12">
+              <img src="/images/secondary-logo-white.svg" alt="Vexl Logo" class="h-16" />
+              <div class="flex items-center gap-8">
+                <div class="text-center">
+                  <p class="text-brand-yellow text-xl font-bold">Game Code</p>
+                  <p class="text-white text-2xl tracking-widest">
+                    {@current_game.code}
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+<!-- Main Content -->
+            <div class="bg-black rounded-2xl p-10 shadow-2xl border-2 border-brand-yellow/30">
+              <h2 class="text-3xl font-extrabold mb-10 text-brand-yellow flex items-center gap-3 tracking-wide">
+                <img src="/images/white-glasses.svg" alt="Host Setup" class="h-7" /> Host Setup
+              </h2>
+              
+<!-- Game Code Section -->
+              <div class="mb-10">
+                <div class="flex gap-4 items-center">
+                  <div class="flex-1">
+                    <div class="w-full text-3xl font-mono font-extrabold bg-black text-brand-yellow border-2 border-brand-yellow rounded-xl py-4 px-6 text-center select-all tracking-widest shadow-md">
+                      {@current_game.code}
+                    </div>
+                  </div>
+                  <button
+                    phx-click="copy_game_code"
+                    class="bg-brand-yellow text-black font-bold px-7 py-4 rounded-xl hover:bg-yellow-400 transition-colors text-lg shadow-md"
+                  >
+                    {if @code_copied, do: "Copied!", else: "Copy"}
+                  </button>
+                </div>
+              </div>
+              
+<!-- Player Management -->
+              <div class="mb-10">
+                <.form for={%{}} phx-submit="add_player" class="flex gap-4 mb-7">
+                  <input
+                    name="player_name"
+                    class="flex-1 bg-black text-white rounded-xl px-5 py-4 border-2 border-brand-yellow/40 focus:border-brand-yellow focus:outline-none text-lg shadow-inner"
+                    placeholder="Enter player name"
+                    value={@player_name}
+                    phx-change="update_player_name"
+                  />
+                  <button
+                    type="submit"
+                    disabled={@adding_player or @player_name == ""}
+                    class="bg-brand-yellow text-black font-bold px-7 py-4 rounded-xl hover:bg-yellow-400 transition-colors text-lg shadow-md disabled:opacity-50"
+                  >
+                    {if @adding_player, do: "Adding...", else: "Add Player"}
+                  </button>
+                </.form>
+
+                <div class="bg-[#181818] rounded-2xl p-7 border-2 border-brand-yellow/20 shadow-lg">
+                  <h3 class="text-2xl font-extrabold mb-6 text-brand-yellow flex items-center gap-2 tracking-wide">
+                    <img src="/images/white-glasses.svg" alt="Players" class="h-6" />
+                    Players ({length(@players)})
+                  </h3>
+                  <%= if @players==[] do %>
+                  <% else %>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                      <%= for player <- @players do %>
+                        <div class="flex items-center gap-5 bg-black rounded-xl px-7 py-5 border-2 border-brand-yellow/30 shadow-md">
+                          <div class="h-14 w-14 rounded-full bg-[#222] flex items-center justify-center border-2 border-brand-yellow">
+                            <img src="/images/default-avatar.png" alt="Avatar" class="h-10 w-10" />
+                          </div>
+                          <div class="flex-1">
+                            <p class="font-extrabold text-brand-yellow text-xl tracking-wide">
+                              {player.name}
+                            </p>
+                          </div>
+                          <button
+                            phx-click="remove_player"
+                            phx-value-player_id={player.id}
+                            class="text-red-400 hover:text-red-300 font-bold px-3 py-1 rounded transition-colors border border-transparent hover:border-red-400"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      <% end %>
+                    </div>
+                  <% end %>
+                </div>
+              </div>
+              
+<!-- Action Buttons -->
+              <div class="flex gap-5 mt-8">
+                <button
+                  phx-click="start_game"
+                  disabled={length(@players) == 0}
+                  class="flex-1 bg-brand-yellow text-black font-extrabold px-10 py-5 rounded-xl hover:bg-yellow-400 transition-colors text-2xl shadow-lg disabled:opacity-50"
+                >
+                  Start Game
+                </button>
+                <button
+                  phx-click="back_to_creation"
+                  class="bg-[#222] text-white font-bold px-10 py-5 rounded-xl hover:bg-[#444] transition-colors text-2xl border-2 border-brand-yellow/30 shadow-lg"
+                >
+                  Back
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% else %>
+        <!-- Active Game - Host Dashboard -->
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-8">
+          <!-- Main Content (Board) -->
+          <div class="flex-1">
+            <!-- Header -->
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-6 md:gap-0">
+              <img src="/images/secondary-logo-white.svg" alt="Vexl Logo" class="h-16" />
+              <div class="flex flex-col md:flex-row items-center gap-4 md:gap-8">
+                <div class="text-center">
+                  <p class="text-brand-yellow text-xl font-bold">Game Code</p>
+                  <p class="text-white text-2xl tracking-widest">
+                    {@current_game.code}
+                  </p>
+                </div>
+                <div class="text-center">
+                  <p class="text-brand-yellow text-xl font-bold">Status</p>
+                  <p class="text-white text-2xl">
+                    {format_game_status(@game_status)}
+                  </p>
+                </div>
+                <div class="text-center">
+                  <p class="text-brand-yellow text-xl font-bold">Round</p>
+                  <p class="text-white text-2xl">
+                    {@round}
+                  </p>
+                </div>
+                <%= if @game_status !=:finished do %>
+                  <%= if @round < 3 and !@final_jeopardy_active do %>
+                    <button
+                      phx-click="advance_round"
+                      disabled={@round >= 3}
+                      class="ml-0 md:ml-8 bg-brand-yellow text-black font-bold px-8 py-4 rounded-xl shadow-lg
+                          hover:bg-yellow-400 transition-colors text-xl disabled:opacity-50"
+                    >
+                      <%= cond do %>
+                        <% @round==1 -> %>
+                          Next Round
+                        <% @round==2 -> %>
+                          Double Jeopardy
+                        <% true -> %>
+                          Complete
+                      <% end %>
+                    </button>
+                  <% end %>
+                  <%= if @round >= 2 and !@final_jeopardy_active do %>
+                    <button
+                      phx-click="start_final_jeopardy"
+                      class="ml-0 md:ml-8 bg-gradient-to-r from-yellow-500 to-yellow-600 text-black font-bold px-8 py-4 rounded-xl shadow-lg
+                          hover:from-yellow-400 hover:to-yellow-500 transition-all text-xl"
+                    >
+                      🏆 Start Final Jeopardy
+                    </button>
+                  <% end %>
+                <% end %>
+              </div>
+            </div>
+
+            <%= if @final_jeopardy_active do %>
+              <!-- Final Jeopardy Screen -->
+              <div class="w-full max-w-full">
+                <div class="bg-gradient-to-br from-black via-[#181818] to-black flex items-center justify-center p-8 relative overflow-hidden rounded-3xl min-h-[600px]">
+                  <!-- Subtle vignette effect -->
+                  <div
+                    class="absolute inset-0 pointer-events-none"
+                    style="background: radial-gradient(ellipse at center, rgba(255,215,64,0.08) 0%,rgba(0,0,0,0.95) 80%)"
+                  >
+                  </div>
+
+                  <div class="relative z-10 w-full max-w-3xl mx-auto">
+                    <!-- Final Jeopardy Label -->
+                    <div class="flex justify-center mb-4">
+                      <div class="flex items-center gap-3 bg-gradient-to-r from-[#FFD700] via-[#FFB800] to-[#FFD700] text-black px-8 py-3 rounded-t-2xl shadow-lg uppercase tracking-widest font-extrabold text-lg border-b-4 border-brand-yellow drop-shadow-lg">
+                        ⚡ Final Jeopardy ⚡
+                      </div>
+                    </div>
+                    
+<!-- Card -->
+                    <div
+                      class="bg-[#181818] border-4 border-brand-yellow rounded-3xl shadow-2xl px-10 py-12 flex flex-col items-center relative"
+                      style="box-shadow: 0 0 60px 0 rgba(255,215,64,0.15)"
+                    >
+                      <!-- Category -->
+                      <%= if @current_game.final_jeopardy do %>
+                        <div class="mb-6">
+                          <span class="uppercase tracking-widest text-sm font-semibold text-brand-yellow/80 block text-center mb-1">
+                            Category
+                          </span>
+                          <span class="text-3xl md:text-4xl font-extrabold text-brand-yellow text-center block drop-shadow-lg">
+                            {@current_game.final_jeopardy.category}
+                          </span>
+                        </div>
+                        
+<!-- Question -->
+                        <%= if @current_game.final_jeopardy.is_revealed do %>
+                          <div class="mb-10">
+                            <div class="text-white text-2xl md:text-3xl font-bold text-center max-w-2xl mx-auto drop-shadow-lg">
+                              {@current_game.final_jeopardy.question}
+                            </div>
+                          </div>
+                          
+<!-- Timer (if active) -->
+                          <%= if @current_game.final_jeopardy.time_remaining > 0 do %>
+                            <div class="flex flex-col items-center">
+                              <div
+                                id="host-final-jeopardy-timer"
+                                class="font-extrabold text-5xl md:text-6xl text-brand-yellow drop-shadow-lg transition-colors duration-300 animate-pulse"
+                                style="letter-spacing: 0.05em"
+                                phx-hook="FinalJeopardyTimer"
+                                data-is-final-jeopardy="true"
+                                data-time-remaining={@current_game.final_jeopardy.time_remaining}
+                              >
+                                {@current_game.final_jeopardy.time_remaining}<span class="text-2xl md:text-3xl font-bold ml-1">s</span>
+                              </div>
+                              <div class="mt-2 text-brand-yellow/70 text-sm tracking-widest uppercase">
+                                Time Remaining
+                              </div>
+                            </div>
+                          <% end %>
+                          
+<!-- Answer (if revealed) -->
+                          <%= if @current_game.final_jeopardy.is_answered do %>
+                            <div class="text-center mb-12">
+                              <div
+                                class="inline-block px-8 py-4 rounded-2xl bg-gradient-to-r from-[#FFD700]/80 via-[#FFB800]/90 to-[#FFD700]/80 shadow-2xl border-4 border-brand-yellow mb-4"
+                                style="box-shadow: 0 0 40px 0 rgba(255,215,64,0.25)"
+                              >
+                                <span class="text-2xl md:text-3xl font-extrabold text-black tracking-wide drop-shadow-lg">
+                                  Answer:
+                                </span>
+                                <span class="ml-4 text-2xl md:text-3xl font-extrabold text-brand-yellow drop-shadow-lg animate-pulse">
+                                  {@current_game.final_jeopardy.answer}
+                                </span>
+                              </div>
+                            </div>
+                          <% end %>
+                        <% end %>
+                      <% end %>
+                      
+<!-- Host Controls -->
+                      <div class="flex flex-wrap justify-center gap-4 mt-8">
+                        <%= if @current_game.final_jeopardy && !@current_game.final_jeopardy.is_revealed do %>
+                          <button
+                            phx-click="reveal_final_jeopardy_question"
+                            class="bg-brand-yellow text-black font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-yellow-400 transition-colors text-xl"
+                          >
+                            Reveal Question
+                          </button>
+                        <% end %>
+
+                        <%= if @current_game.final_jeopardy && @current_game.final_jeopardy.is_revealed && !@current_game.final_jeopardy.is_answered do %>
+                          <button
+                            phx-click="reveal_final_jeopardy_answer"
+                            class="bg-brand-yellow text-black font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-yellow-400 transition-colors text-xl"
+                          >
+                            Reveal Answer
+                          </button>
+                        <% end %>
+
+                        <%= if @current_game.final_jeopardy && @current_game.final_jeopardy.is_answered do %>
+                          <button
+                            phx-click="complete_final_jeopardy"
+                            class="bg-brand-yellow text-black font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-yellow-400 transition-colors text-xl"
+                          >
+                            End Game
+                          </button>
+                        <% end %>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            <% else %>
+              <!-- Jeopardy Board (dynamic grid based on categories) -->
+              <div class="w-full px-1 sm:px-2 md:px-0 max-w-full">
+                <div class="bg-gradient-to-br from-[#0a0a0a] to-[#1a1a1a] p-4 sm:p-6 md:p-8 rounded-3xl shadow-2xl border-4 border-brand-yellow/30">
+                  <% grid_data = get_game_grid_data(@current_game, @round) %>
+                  <table class="w-full border-separate border-spacing-1 sm:border-spacing-2 md:border-spacing-3">
+                    <thead>
+                      <tr>
+                        <%= for {_category_id, category_name} <- grid_data.categories do %>
+                          <th class="text-center bg-gradient-to-b from-brand-yellow via-[#ffd700] to-[#e6b84c] text-black rounded-t-xl shadow-xl border-2 border-[#e6b84c] h-12 sm:h-16 md:h-24 align-middle p-0 relative overflow-hidden">
+                            <div class="flex items-center justify-center h-full w-full px-1 sm:px-2 md:px-3 relative">
+                              <span class="font-extrabold text-xs sm:text-sm md:text-lg lg:text-xl uppercase tracking-wide leading-tight text-center break-words drop-shadow-sm">
+                                {category_name}
+                              </span>
+                              <div class="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent pointer-events-none">
+                              </div>
+                            </div>
+                          </th>
+                        <% end %>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <%= for {value, row_idx} <- Enum.with_index(grid_data.values) do %>
+                        <tr>
+                          <%= for {{category_id, _category_name}, col_idx} <- Enum.with_index(grid_data.categories) do %>
+                            <% question =
+                              get_grid_question(@current_game, @round, row_idx, col_idx) %>
+                            <td class="align-middle text-center">
+                              <div
+                                class={"relative w-14 h-12 sm:w-24 sm:h-16 md:w-44 md:h-28 flex items-center
+                                        justify-center border-3 sm:border-4 bg-gradient-to-br font-black text-lg
+                                        sm:text-2xl md:text-4xl uppercase tracking-widest select-none transition-all
+                                        duration-300 text-center rounded-xl shadow-2xl mx-auto my-1 sm:my-2 transform #{
+                                        cond do
+                                        question && question.answered -> "opacity-40 cursor-not-allowed from-[#2a2a2a]
+                                        to-[#1a1a1a] border-gray-600 text-gray-500"
+                                        true -> "from-black via-[#0a0a0a] to-[#1a1a1a] border-brand-yellow
+                                        text-brand-yellow shadow-brand-yellow/20 cursor-pointer hover:from-[#1a1a1a]
+                                        hover:to-[#2a2a2a] hover:scale-105 hover:shadow-2xl hover:shadow-brand-yellow/30
+                                        hover:border-[#ffd700] active:scale-95"
+                                        end
+                                        }"}
+                                phx-click={
+                                  unless(question && question.answered,
+                                    do: "open_question_modal"
+                                  )
+                                }
+                                phx-value-category_id={category_id}
+                                phx-value-question_id={question && question.id}
+                              >
+                                <%= if !question || !question.answered do %>
+                                  <%= unless @modal_open && @modal_question && @modal_question.id==(question
+                                            && question.id) do %>
+                                    <div class="absolute inset-0 bg-gradient-to-br from-brand-yellow/10 via-transparent to-brand-yellow/5 rounded-xl pointer-events-none">
+                                    </div>
+                                  <% end %>
+                                  <span class="drop-shadow-[0_4px_8px_rgba(255,215,0,0.6)] font-extrabold z-10 relative">
+                                    ₿{value}
+                                  </span>
+                                <% else %>
+                                  <img
+                                    src="/images/white-glasses.svg"
+                                    alt="Answered"
+                                    class="absolute inset-0 m-auto filter grayscale"
+                                    style="width: 60%; height: 60%; opacity: 0.15; pointer-events: none; z-index: 1;"
+                                  />
+                                <% end %>
+                              </div>
+                            </td>
+                          <% end %>
+                        </tr>
+                      <% end %>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            <% end %>
+          </div>
+          
+<!-- Player Sidebar -->
+          <aside class="w-full md:w-80 flex-shrink-0 mt-8 md:mt-0">
+            <div class="bg-[#222] rounded-3xl shadow-2xl p-6 flex flex-col gap-6 sticky top-8">
+              <div class="flex flex-col gap-4">
+                <!-- On-Stage Players -->
+                <h2 class="text-2xl font-extrabold mb-2 text-brand-yellow flex items-center gap-2">
+                  <img src="/images/white-glasses.svg" alt="Players" class="h-7" />
+                  <%= if @final_jeopardy_active do %>
+                    Final Jeopardy Players
+                  <% else %>
+                    On-Stage Players
+                  <% end %>
+                </h2>
+                <div class="flex flex-col gap-4">
+                  <%= for player <- @players do %>
+                    <div class="flex flex-col bg-[#222] rounded-2xl px-6 py-4 shadow-xl border-2 border-brand-yellow/70 min-h-[80px]">
+                      <div class="flex items-center gap-5 mb-4">
+                        <div class="h-16 w-16 rounded-full bg-black flex items-center justify-center border-2 border-brand-yellow shadow-md">
+                          <img src="/images/default-avatar.png" alt="Avatar" class="h-12 w-12" />
+                        </div>
+                        <div class="flex-1 min-w-0 flex flex-col justify-center items-center text-center">
+                          <span class="font-extrabold text-brand-yellow text-2xl leading-tight truncate drop-shadow">
+                            {player.name}
+                          </span>
+                          <span class="text-white text-xl font-bold mt-1">
+                            ₿{player.score || 0}
+                          </span>
+                        </div>
+                      </div>
+                      
+<!-- Final Jeopardy Controls -->
+                      <%= if @final_jeopardy_active && @current_game.final_jeopardy do %>
+                        <% wager = @current_game.final_jeopardy.wagers[player.id] %>
+                        
+<!-- Step 1: Wager Input (if no wager submitted yet AND question not revealed) -->
+                        <%= if !wager && !@current_game.final_jeopardy.is_revealed do %>
+                          <div class="bg-[#333] rounded-lg p-4 mt-2">
+                            <h4 class="text-brand-yellow text-sm font-bold mb-2 text-center">
+                              Enter Wager
+                            </h4>
+                            <.form for={%{}} phx-submit="submit_player_wager" class="space-y-2">
+                              <input type="hidden" name="player_id" value={player.id} />
+                              <input
+                                type="number"
+                                name="wager"
+                                placeholder="Wager amount"
+                                class="w-full bg-black text-white text-sm px-3 py-2 rounded border border-brand-yellow/40 focus:border-brand-yellow focus:outline-none text-center"
+                                min="0"
+                                max={max(player.score || 0, 1000)}
+                                required
+                              />
+                              <button
+                                type="submit"
+                                class="w-full bg-brand-yellow text-black font-bold py-2 px-3 rounded text-sm hover:bg-yellow-400 transition-colors"
+                              >
+                                Submit Wager
+                              </button>
+                            </.form>
+                          </div>
+                        <% end %>
+                        
+<!-- If question revealed but no wager submitted, show missed wager message -->
+                        <%= if !wager && @current_game.final_jeopardy.is_revealed do %>
+                          <div class="bg-red-900/30 border border-red-500/50 rounded-lg p-3 mt-2 text-center">
+                            <span class="text-red-400 text-sm font-bold">No wager submitted</span>
+                            <div class="text-white text-xs mt-1">Default wager: ₿0</div>
+                          </div>
+                        <% end %>
+
+                        <%= if wager do %>
+                          <!-- Show submitted wager and handle answer input -->
+                          <div class="text-center mb-2">
+                            <span class="text-white text-sm">Wager: ₿{wager.amount || 0}</span>
+                          </div>
+                          
+<!-- Step 2: Scoring Controls (if Final Jeopardy answer is revealed) -->
+                          <%= if @current_game.final_jeopardy.is_answered do %>
+                            <%= if Map.get(wager, :is_correct) == nil do %>
+                              <div class="flex gap-2 justify-center mt-2">
+                                <button
+                                  phx-click="score_final_jeopardy_answer"
+                                  phx-value-player_id={player.id}
+                                  phx-value-correct="true"
+                                  class="flex-1 bg-green-500 text-white font-extrabold py-2 px-4 rounded-lg hover:bg-green-400 transition-colors shadow-lg border-2 border-green-400"
+                                >
+                                  ✅ Correct
+                                </button>
+                                <button
+                                  phx-click="score_final_jeopardy_answer"
+                                  phx-value-player_id={player.id}
+                                  phx-value-correct="false"
+                                  class="flex-1 bg-red-500 text-white font-extrabold py-2 px-4 rounded-lg hover:bg-red-400 transition-colors shadow-lg border-2 border-red-400"
+                                >
+                                  ❌ Wrong
+                                </button>
+                              </div>
+                            <% else %>
+                              <div class="text-center mt-2">
+                                <%= if Map.get(wager, :is_correct) do %>
+                                  <span class="text-green-400 font-bold">✅ Correct</span>
+                                <% else %>
+                                  <span class="text-red-400 font-bold">❌ Incorrect</span>
+                                <% end %>
+                              </div>
+                            <% end %>
+                          <% end %>
+                        <% end %>
+                      <% end %>
+                    </div>
+                  <% end %>
+                  <%= if @players==[] do %>
+                    <p class="text-white/60 text-center py-8">No players in the game</p>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+        
+<!-- Game Summary Modal -->
+        <%= if @show_game_summary && @game_summary do %>
+          <div class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-80">
+            <div class="bg-gradient-to-br from-[#1a1a1a] to-[#0a0a0a] rounded-3xl shadow-2xl p-8 max-w-4xl w-full mx-4 relative border-4 border-brand-yellow/50">
+              <button
+                phx-click="close_game_summary"
+                class="absolute top-4 right-4 text-brand-yellow text-3xl font-bold hover:text-white transition-colors"
+                aria-label="Close"
+              >
+                ×
+              </button>
+
+              <div class="flex flex-col items-center gap-8">
+                <!-- Game Summary Header -->
+                <div class="text-center mb-8">
+                  <h2 class="text-4xl font-extrabold text-brand-yellow mb-4 tracking-wide">
+                    🏆 Game Complete!
+                  </h2>
+                  <div class="flex flex-col md:flex-row gap-4 md:gap-8 text-white text-lg">
+                    <div class="text-center">
+                      <span class="text-brand-yellow font-bold">Game Code:</span>
+                      <span class="ml-2 font-mono tracking-widest">
+                        {@game_summary.game_code}
+                      </span>
+                    </div>
+                    <div class="text-center">
+                      <span class="text-brand-yellow font-bold">Players:</span>
+                      <span class="ml-2">{@game_summary.total_players}</span>
+                    </div>
+                    <div class="text-center">
+                      <span class="text-brand-yellow font-bold">Questions:</span>
+                      <span class="ml-2">{@game_summary.total_questions}</span>
+                    </div>
+                  </div>
+                </div>
+                
+<!-- Winner Section -->
+                <%= if @game_summary.winner do %>
+                  <div class="bg-gradient-to-r from-yellow-500/20 via-yellow-400/20 to-yellow-500/20 rounded-2xl p-6 border-2 border-brand-yellow/60 mb-6 w-full text-center">
+                    <h3 class="text-2xl font-extrabold text-brand-yellow mb-4">🥇 Champion</h3>
+                    <div class="flex items-center justify-center gap-4">
+                      <div class="h-16 w-16 rounded-full bg-black flex items-center justify-center border-2 border-brand-yellow shadow-lg">
+                        <img
+                          src="/images/default-avatar.png"
+                          alt="Winner Avatar"
+                          class="h-12 w-12"
+                        />
+                      </div>
+                      <div class="text-center">
+                        <div class="text-3xl font-extrabold text-brand-yellow tracking-wide">
+                          {@game_summary.winner.name}
+                        </div>
+                        <div class="text-2xl font-bold text-white mt-1">
+                          Final Score: ₿{@game_summary.winner.score}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                <% end %>
+                
+<!-- Final Leaderboard -->
+                <div class="w-full bg-[#222] rounded-2xl p-6 border-2 border-brand-yellow/30">
+                  <h3 class="text-2xl font-extrabold text-brand-yellow mb-6 text-center">
+                    Final Leaderboard
+                  </h3>
+                  <div class="space-y-4">
+                    <%= for {player, index} <- Enum.with_index(@game_summary.final_scores) do %>
+                      <div class={
+                        "flex items-center gap-4 p-4 rounded-xl border-2 #{
+                          case index do
+                            0 -> "bg-gradient-to-r from-yellow-500/10 to-yellow-400/10 border-yellow-500/50"
+                            1 -> "bg-gradient-to-r from-gray-400/10 to-gray-300/10 border-gray-400/50"
+                            2 -> "bg-gradient-to-r from-amber-600/10 to-amber-500/10 border-amber-600/50"
+                            _ -> "bg-[#333] border-brand-yellow/20"
+                          end
+                        }"
+                      }>
+                        <!-- Rank -->
+                        <div class={
+                          "text-2xl font-extrabold w-8 text-center #{
+                            case index do
+                              0 -> "text-yellow-400"
+                              1 -> "text-gray-400"
+                              2 -> "text-amber-600"
+                              _ -> "text-white"
+                            end
+                          }"
+                        }>
+                          {index + 1}
+                        </div>
+                        <!-- Medal for top 3 -->
+                        <%= if index < 3 do %>
+                          <div class="text-2xl">
+                            <%= case index do %>
+                              <% 0 -> %>
+                                🥇
+                              <% 1 -> %>
+                                🥈
+                              <% 2 -> %>
+                                🥉
+                            <% end %>
+                          </div>
+                        <% end %>
+                        <!-- Avatar -->
+                        <div class="h-12 w-12 rounded-full bg-black flex items-center justify-center border-2 border-brand-yellow/50">
+                          <img src="/images/default-avatar.png" alt="Avatar" class="h-8 w-8" />
+                        </div>
+                        <!-- Player Info -->
+                        <div class="flex-1">
+                          <div class="text-xl font-extrabold text-brand-yellow">
+                            {player.name}
+                          </div>
+                        </div>
+                        <!-- Score -->
+                        <div class="text-xl font-bold text-white">
+                          ₿{player.score}
+                        </div>
+                      </div>
+                    <% end %>
+                  </div>
+                </div>
+                
+<!-- Game Stats -->
+                <div class="w-full text-center text-white/70 text-sm">
+                  <span class="text-brand-yellow font-bold">Completed:</span>
+                  <span class="ml-2">{DateTime.to_date(@game_summary.completed_at)}</span>
+                  <span class="ml-4">
+                    {DateTime.to_time(@game_summary.completed_at)
+                    |> Time.to_string()
+                    |> String.slice(0, 5)} UTC
+                  </span>
+                </div>
+                
+<!-- Close Button -->
+                <button
+                  phx-click="close_game_summary"
+                  class="mt-6 bg-brand-yellow text-black font-extrabold px-10 py-4 rounded-xl hover:bg-yellow-400 transition-colors text-xl shadow-lg"
+                >
+                  Close Summary
+                </button>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        
+<!-- Question Modal -->
+        <%= if @modal_open && @modal_question do %>
+          <div class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70">
+            <div class="bg-[#222] rounded-xl shadow-2xl p-8 max-w-4xl w-full mx-4 relative">
+              <button
+                phx-click="close_modal"
+                class="absolute top-4 right-4 text-brand-yellow text-2xl font-bold hover:text-white"
+                aria-label="Close"
+              >
+                ×
+              </button>
+
+              <div class="flex flex-col items-center gap-8">
+                <div class="text-brand-yellow text-2xl md:text-3xl font-extrabold text-center mb-2">
+                  {@modal_category && @modal_category.name}
+                </div>
+                <div class="text-white text-2xl md:text-3xl font-bold text-center mb-4">
+                  {@modal_question.text}
+                </div>
+                
+<!-- Timer (if question is active) -->
+                <%= if @current_question && !@current_question.answered && @time_remaining do %>
+                  <div class="flex flex-col items-center mb-2">
+                    <div class={
+                      "font-extrabold text-4xl drop-shadow-lg transition-colors duration-300 #{
+                        if @time_remaining <= 5, do: "text-red-500 animate-pulse", else: "text-brand-yellow"
+                      }"
+                    }>
+                      {@time_remaining}s
+                    </div>
+                    <div class="text-brand-yellow/70 text-xs tracking-widest uppercase">
+                      Time Remaining
+                    </div>
+                  </div>
+                <% end %>
+                
+<!-- Show answer to host immediately -->
+                <div class="bg-[#333] text-white text-xl md:text-2xl font-bold rounded-lg px-6 py-4 shadow-lg mb-4">
+                  {@modal_question.answer}
+                </div>
+
+                <%= if @answer_revealed do %>
+                  <div class="bg-[#acd9b7] text-black text-xl md:text-2xl font-bold rounded-lg px-6 py-4 shadow-lg mb-4">
+                    {@modal_question.answer}
+                  </div>
+                <% else %>
+                  <button
+                    phx-click="reveal_answer"
+                    class="bg-brand-yellow text-black font-bold px-8 py-4 rounded-lg hover:bg-yellow-400 transition-colors text-xl mb-4"
+                  >
+                    Reveal Answer to Audience
+                  </button>
+                <% end %>
+                
+<!-- Player Scoring Controls -->
+                <div class="w-full flex flex-wrap justify-center gap-4">
+                  <%= for player <- @players do %>
+                    <div class="flex flex-col items-center bg-[#333] rounded-lg p-4 border border-brand-yellow min-w-[120px]">
+                      <div class="h-10 w-10 rounded-full bg-[#28332a] flex items-center justify-center mb-2">
+                        <img src="/images/default-avatar.png" alt="Avatar" class="h-8 w-8" />
+                      </div>
+                      <div class="text-brand-yellow font-bold text-center mb-2 text-sm truncate max-w-[80px]">
+                        {player.name}
+                      </div>
+                      <div class="flex gap-2 mt-2">
+                        <button
+                          phx-click="score_player"
+                          phx-value-player_id={player.id}
+                          phx-value-type="correct"
+                          disabled={Map.get(@scoring, player.id) != nil}
+                          class={"h-8 w-8 flex items-center justify-center rounded bg-green-500 text-white border-2 border-green-400
+                                        text-lg shadow-lg hover:bg-green-400 transition-colors #{if Map.get(@scoring, player.id)=="correct" ,
+                                        do: "ring-2 ring-green-300 bg-green-400" , else: "" } disabled:opacity-50"}
+                          title="Correct"
+                        >
+                          ✅
+                        </button>
+                        <button
+                          phx-click="score_player"
+                          phx-value-player_id={player.id}
+                          phx-value-type="incorrect"
+                          disabled={Map.get(@scoring, player.id) != nil}
+                          class={"h-8 w-8 flex items-center justify-center rounded bg-red-500 text-white border-2 border-red-400
+                                        text-lg shadow-lg hover:bg-red-400 transition-colors #{if Map.get(@scoring, player.id)=="incorrect" ,
+                                        do: "ring-2 ring-red-300 bg-red-400" , else: "" } disabled:opacity-50"}
+                          title="Incorrect"
+                        >
+                          ❌
+                        </button>
+                      </div>
+                    </div>
+                  <% end %>
+                </div>
+
+                <button
+                  phx-click="close_modal"
+                  class="mt-8 bg-[#5d7763] text-white font-bold px-8 py-4 rounded-lg hover:bg-[#5d7763]/90 transition-colors text-xl"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+</div>

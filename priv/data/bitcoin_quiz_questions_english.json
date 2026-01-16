@@ -1,0 +1,1178 @@
+[
+  {
+    "answer": "10,000 BTC for 2 pizzas",
+    "category": "History",
+    "choices": [
+      "Coffee at Starbucks",
+      "10,000 BTC for 2 pizzas",
+      "Computer hardware",
+      "A car purchase"
+    ],
+    "difficulty": "easy",
+    "text": "What was the first known commercial transaction using Bitcoin?"
+  },
+  {
+    "answer": "2008",
+    "category": "History",
+    "choices": [
+      "2007",
+      "2008",
+      "2009",
+      "2010"
+    ],
+    "difficulty": "easy",
+    "text": "What year was the Bitcoin whitepaper published?"
+  },
+  {
+    "answer": "This won't work",
+    "category": "History",
+    "choices": [
+      "HFSP",
+      "Craig Wright?",
+      "This does not scale",
+      "This won't work"
+    ],
+    "difficulty": "moderate",
+    "text": "What was the first theme of the first response to Satoshi when he posted the whitepaper to the Cypherpunk mailing list?"
+  },
+  {
+    "answer": "6 days later",
+    "category": "History",
+    "choices": [
+      "6 seconds later",
+      "6 minutes later",
+      "6 days later",
+      "6 weeks later"
+    ],
+    "difficulty": "moderate",
+    "text": "The Genesis block was mined on January 3rd 2009, when was the 2nd block mined?"
+  },
+  {
+    "answer": "First halving event",
+    "category": "History",
+    "choices": [
+      "First halving event",
+      "SegWit activation",
+      "Largest transaction",
+      "Network upgrade"
+    ],
+    "difficulty": "moderate",
+    "text": "What was significant about Bitcoin block 210,000?"
+  },
+  {
+    "answer": "2013",
+    "category": "History",
+    "choices": [
+      "2012",
+      "2013",
+      "2014",
+      "2015"
+    ],
+    "difficulty": "medium",
+    "text": "What year did Bitcoin's price first exceed $1,000?"
+  },
+  {
+    "answer": "Miner Activated Soft Fork",
+    "category": "History",
+    "choices": [
+      "User Activated Soft Fork",
+      "Miner Activated Soft Fork",
+      "Economic nodes voting",
+      "Developer consensus"
+    ],
+    "difficulty": "tough",
+    "text": "What was the BIP 91 activation mechanism for SegWit?"
+  },
+  {
+    "answer": "Hal Finney",
+    "category": "History",
+    "choices": [
+      "Nick Szabo",
+      "Hal Finney",
+      "Gavin Andresen",
+      "Adam Back"
+    ],
+    "difficulty": "tough",
+    "text": "Who was the first recorded recipient of a Bitcoin transaction from Satoshi Nakamoto?"
+  },
+  {
+    "answer": "2011",
+    "category": "History",
+    "choices": [
+      "2010",
+      "2011",
+      "2012",
+      "2013"
+    ],
+    "difficulty": "tough",
+    "text": "In what year did Bitcoin reach parity with the US dollar for the first time?"
+  },
+  {
+    "answer": "1 MB",
+    "category": "History",
+    "choices": [
+      "1 MB",
+      "2 MB",
+      "4 MB",
+      "8 MB"
+    ],
+    "difficulty": "hard",
+    "text": "What was the maximum block size before the SegWit upgrade?"
+  },
+  {
+    "answer": "21 million",
+    "category": "General",
+    "choices": [
+      "19 million",
+      "20 million",
+      "21 million",
+      "22 million"
+    ],
+    "difficulty": "easy",
+    "text": "What is Bitcoin's maximum supply?"
+  },
+  {
+    "answer": "Satoshi",
+    "category": "General",
+    "choices": [
+      "Finney",
+      "Satoshi",
+      "Wei",
+      "Milli"
+    ],
+    "difficulty": "easy",
+    "text": "What is the smallest unit of Bitcoin called?"
+  },
+  {
+    "answer": "Every 10 minutes",
+    "category": "General",
+    "choices": [
+      "Every 5 minutes",
+      "Every 10 minutes",
+      "Every 15 minutes",
+      "Every 20 minutes"
+    ],
+    "difficulty": "easy",
+    "text": "Approximately how often is a new Bitcoin block mined?"
+  },
+  {
+    "answer": "Adjusts based on block time",
+    "category": "General",
+    "choices": [
+      "Always increases",
+      "Always decreases",
+      "Adjusts based on block time",
+      "Resets to default"
+    ],
+    "difficulty": "easy",
+    "text": "What happens to Bitcoin mining difficulty every 2016 blocks?"
+  },
+  {
+    "answer": "500,000 BTC",
+    "category": "General",
+    "choices": [
+      "5,000 BTC",
+      "50,000 BTC",
+      "500,000 BTC",
+      "5,000,000 BTC"
+    ],
+    "difficulty": "moderate",
+    "text": "What was the largest transaction in history?"
+  },
+  {
+    "answer": "Security best practice",
+    "category": "General",
+    "choices": [
+      "Legal requirement",
+      "Security best practice",
+      "Technical limitation",
+      "Exchange standard"
+    ],
+    "difficulty": "moderate",
+    "text": "What is the significance of Bitcoin's 6 confirmations rule?"
+  },
+  {
+    "answer": "Umberella",
+    "category": "General",
+    "choices": [
+      "Kangaroo",
+      "Negatives",
+      "Umberella",
+      "Tortoise"
+    ],
+    "difficulty": "moderate",
+    "text": "Which of the following is not a BIP39 seed word?"
+  },
+  {
+    "answer": "260,000 Sats",
+    "category": "General",
+    "choices": [
+      "26,000 Sats",
+      "260,000 Sats",
+      "2,600,000 Sats",
+      "26,000,000 Sats"
+    ],
+    "difficulty": "medium",
+    "text": "If every person on earth owned the same amount of Bitcoin. Approximately how much Bitcoin would each person own?"
+  },
+  {
+    "answer": "110 million",
+    "category": "General",
+    "choices": [
+      "1 million",
+      "10 million",
+      "110 million",
+      "1 billion"
+    ],
+    "difficulty": "medium",
+    "text": "How many on-chain transactions have there been since 2009?"
+  },
+  {
+    "answer": "Similar to Argentina",
+    "category": "General",
+    "choices": [
+      "Similar to Denmark",
+      "Similar to Argentina",
+      "Similar to Luxembourg",
+      "Similar to Norway"
+    ],
+    "difficulty": "medium",
+    "text": "What is the approximate energy consumption of the Bitcoin network compared to a small country?"
+  },
+  {
+    "answer": "Inversely proportional",
+    "category": "General",
+    "choices": [
+      "Inversely proportional",
+      "Directly proportional",
+      "No relationship",
+      "Exponential relationship"
+    ],
+    "difficulty": "tough",
+    "text": "What is the relationship between Bitcoin's block time and difficulty adjustment?"
+  },
+  {
+    "answer": "2^160",
+    "category": "General",
+    "choices": [
+      "2^160",
+      "2^256",
+      "2^128",
+      "Infinite"
+    ],
+    "difficulty": "hard",
+    "text": "How many Bitcoin addresses are theoretically possible?"
+  },
+  {
+    "answer": "Mnemonic seed phrases",
+    "category": "BIPs",
+    "choices": [
+      "Mnemonic seed phrases",
+      "Multi-signature",
+      "Payment channels",
+      "Block size"
+    ],
+    "difficulty": "easy",
+    "text": "BIP 39 standardizes what aspect of Bitcoin?"
+  },
+  {
+    "answer": "Payment URIs",
+    "category": "BIPs",
+    "choices": [
+      "Payment URIs",
+      "Wallet formats",
+      "Mining protocols",
+      "Network messages"
+    ],
+    "difficulty": "moderate",
+    "text": "What does BIP 21 standardize?"
+  },
+  {
+    "answer": "Transaction malleability",
+    "category": "BIPs",
+    "choices": [
+      "Transaction malleability",
+      "Block size limit",
+      "Privacy issues",
+      "Mining centralization"
+    ],
+    "difficulty": "medium",
+    "text": "What does BIP 141 (SegWit) primarily solve?"
+  },
+  {
+    "answer": "HD Wallets",
+    "category": "BIPs",
+    "choices": [
+      "2MB Blocks",
+      "HD Wallets",
+      "ASIC Resist",
+      "Quick Sync"
+    ],
+    "difficulty": "medium",
+    "text": "What does BIP 32 introduce to enhance Bitcoin wallet security and organization?"
+  },
+  {
+    "answer": "HD wallet derivation paths",
+    "category": "BIPs",
+    "choices": [
+      "HD wallet derivation paths",
+      "Transaction formats",
+      "Block headers",
+      "Mining algorithms"
+    ],
+    "difficulty": "medium",
+    "text": "BIP 44 defines the structure for what?"
+  },
+  {
+    "answer": "Bitcoin Improvement Protocol",
+    "category": "BIPs",
+    "choices": [
+      "Basic instinct proposition",
+      "Bank in Prague",
+      "Biscuits in tea",
+      "Bitcoin Improvement Protocol"
+    ],
+    "difficulty": "medium",
+    "text": "What is the following Bitcoin acronym BIP shorthand for?"
+  },
+  {
+    "answer": "BIP 340",
+    "category": "BIPs",
+    "choices": [
+      "Bip 32",
+      "BIP 340",
+      "BIP 142",
+      "BIP 141"
+    ],
+    "difficulty": "medium",
+    "text": "The introduction of Taproot, aimed at enhancing Bitcoin's privacy and efficiency, was proposed in which BIP?"
+  },
+  {
+    "answer": "Bip 1",
+    "category": "BIPs",
+    "choices": [
+      "Bip 1",
+      "Bip 32",
+      "Bip 141",
+      "Bip 100"
+    ],
+    "difficulty": "medium",
+    "text": "Establishing a standardized process for introducing and implementing improvements to Bitcoin, this foundational BIP lays out the proposal framework. Which BIP is it?"
+  },
+  {
+    "answer": "BIP 13",
+    "category": "BIPs",
+    "choices": [
+      "BIP 13",
+      "BIP 16",
+      "BIP 173",
+      "BIP 350"
+    ],
+    "difficulty": "tough",
+    "text": "Which BIP introduced the concept of version bytes in Bitcoin addresses?"
+  },
+  {
+    "answer": "SegWit activation",
+    "category": "BIPs",
+    "choices": [
+      "SegWit activation",
+      "Lightning Network",
+      "Taproot upgrade",
+      "Block size increase"
+    ],
+    "difficulty": "hard",
+    "text": "What does BIP 91 address?"
+  },
+  {
+    "answer": "A reference to previous output",
+    "category": "Technical",
+    "choices": [
+      "A new Bitcoin address",
+      "A reference to previous output",
+      "A mining reward",
+      "A network fee"
+    ],
+    "difficulty": "easy",
+    "text": "What is a Bitcoin transaction input?"
+  },
+  {
+    "answer": "Store signatures separately",
+    "category": "Technical",
+    "choices": [
+      "Store signatures separately",
+      "Enable smart contracts",
+      "Reduce block size",
+      "Improve privacy"
+    ],
+    "difficulty": "moderate",
+    "text": "What is the purpose of the witness field in SegWit transactions?"
+  },
+  {
+    "answer": "Verifies a digital signature",
+    "category": "Technical",
+    "choices": [
+      "Creates a signature",
+      "Verifies a digital signature",
+      "Hashes transaction data",
+      "Validates block headers"
+    ],
+    "difficulty": "medium",
+    "text": "What does OP_CHECKSIG do in Bitcoin script?"
+  },
+  {
+    "answer": "3.125 BTC",
+    "category": "Technical",
+    "choices": [
+      "6.25 BTC",
+      "3.125 BTC",
+      "1.5625 BTC",
+      "12.5 BTC"
+    ],
+    "difficulty": "tough",
+    "text": "What is the current Bitcoin block reward after the 2024 halving?"
+  },
+  {
+    "answer": "201",
+    "category": "Technical",
+    "choices": [
+      "100",
+      "201",
+      "520",
+      "1000"
+    ],
+    "difficulty": "tough",
+    "text": "What is the maximum recursion depth for Bitcoin Script evaluation?"
+  },
+  {
+    "answer": "Protocol rules selection",
+    "category": "Technical",
+    "choices": [
+      "Transaction ordering",
+      "Fee calculation",
+      "Protocol rules selection",
+      "Block verification"
+    ],
+    "difficulty": "hard",
+    "text": "What is the purpose of the version field in Bitcoin transactions?"
+  },
+  {
+    "answer": "Replace-by-fee and timelocks",
+    "category": "Technical",
+    "choices": [
+      "Transaction ordering",
+      "Replace-by-fee and timelocks",
+      "Fee calculation",
+      "Block indexing"
+    ],
+    "difficulty": "hard",
+    "text": "What is the purpose of sequence numbers in Bitcoin transactions?"
+  },
+  {
+    "answer": "10,000 bytes",
+    "category": "Technical",
+    "choices": [
+      "520 bytes",
+      "1,650 bytes",
+      "10,000 bytes",
+      "No limit"
+    ],
+    "difficulty": "hard",
+    "text": "What is the maximum script size for a standard Bitcoin transaction?"
+  },
+  {
+    "answer": "Proof of Work",
+    "category": "Technical",
+    "choices": [
+      "Transaction count",
+      "Mining difficulty",
+      "Proof of Work",
+      "Block timestamp"
+    ],
+    "difficulty": "hard",
+    "text": "What is the nonce field in a Bitcoin block header used for?"
+  },
+  {
+    "answer": "80,000",
+    "category": "Technical",
+    "choices": [
+      "20,000",
+      "80,000",
+      "160,000",
+      "320,000"
+    ],
+    "difficulty": "hard",
+    "text": "What is the maximum number of signature operations (sigops) allowed per block?"
+  },
+  {
+    "answer": "Elliptic Curve Digital Signature Algorithm",
+    "category": "Cryptography",
+    "choices": [
+      "Electronic Digital Signature Algorithm",
+      "Elliptic Curve Digital Signature Algorithm",
+      "Enhanced Cryptographic Digital Standard Algorithm",
+      "Encrypted Data Signature Authentication"
+    ],
+    "difficulty": "easy",
+    "text": "What does ECDSA stand for in Bitcoin?"
+  },
+  {
+    "answer": "Smaller transaction size",
+    "category": "Cryptography",
+    "choices": [
+      "Faster verification",
+      "Smaller transaction size",
+      "Enhanced security",
+      "Network optimization"
+    ],
+    "difficulty": "moderate",
+    "text": "What is the purpose of the public key recovery in Bitcoin?"
+  },
+  {
+    "answer": "Double SHA-256",
+    "category": "Cryptography",
+    "choices": [
+      "SHA-1",
+      "Double SHA-256",
+      "RIPEMD-160",
+      "ECDSA"
+    ],
+    "difficulty": "medium",
+    "text": "What cryptographic primitive is used for Bitcoin's Merkle tree?"
+  },
+  {
+    "answer": "Elliptic curve point compression",
+    "category": "Cryptography",
+    "choices": [
+      "Elliptic curve point compression",
+      "SHA-256 hashing",
+      "Base58 encoding",
+      "Merkle tree optimization"
+    ],
+    "difficulty": "medium",
+    "text": "What cryptographic technique allows Bitcoin to compress public keys from 65 bytes to 33 bytes?"
+  },
+  {
+    "answer": "256 bits",
+    "category": "Cryptography",
+    "choices": [
+      "128 bits",
+      "160 bits",
+      "256 bits",
+      "512 bits"
+    ],
+    "difficulty": "medium",
+    "text": "What is the length of a Bitcoin private key in bits?"
+  },
+  {
+    "answer": "No subgroup attacks",
+    "category": "Cryptography",
+    "choices": [
+      "Faster computation",
+      "No subgroup attacks",
+      "Smaller keys",
+      "Better randomness"
+    ],
+    "difficulty": "tough",
+    "text": "What is the significance of the secp256k1 curve's cofactor being 1?"
+  },
+  {
+    "answer": "SHA-256",
+    "category": "Cryptography",
+    "choices": [
+      "SHA-1",
+      "SHA-256",
+      "MD5",
+      "RIPEMD-160"
+    ],
+    "difficulty": "tough",
+    "text": "What cryptographic hash function does Bitcoin use for mining?"
+  },
+  {
+    "answer": "secp256k1",
+    "category": "Cryptography",
+    "choices": [
+      "secp256k1",
+      "secp256r1",
+      "ed25519",
+      "P-256"
+    ],
+    "difficulty": "hard",
+    "text": "What elliptic curve does Bitcoin use for its digital signatures?"
+  },
+  {
+    "answer": "Address hashing after SHA-256",
+    "category": "Cryptography",
+    "choices": [
+      "Mining algorithm",
+      "Transaction signing",
+      "Address hashing after SHA-256",
+      "Block validation"
+    ],
+    "difficulty": "hard",
+    "text": "What is the purpose of RIPEMD-160 in Bitcoin address generation?"
+  },
+  {
+    "answer": "Protection against length extension attacks",
+    "category": "Cryptography",
+    "choices": [
+      "Faster computation",
+      "Protection against length extension attacks",
+      "Smaller hash output",
+      "Better randomness distribution"
+    ],
+    "difficulty": "hard",
+    "text": "What is the purpose of using double SHA-256 (SHA-256d) in Bitcoin instead of single SHA-256?"
+  },
+  {
+    "answer": "Proving ownership",
+    "category": "Security",
+    "choices": [
+      "Faster transactions",
+      "Lower fees",
+      "Proving ownership",
+      "Smaller blocks"
+    ],
+    "difficulty": "easy",
+    "text": "What is the main purpose of Bitcoin's digital signatures?"
+  },
+  {
+    "answer": "Maintain 10-minute blocks",
+    "category": "Security",
+    "choices": [
+      "Increase security",
+      "Maintain 10-minute blocks",
+      "Reduce energy consumption",
+      "Increase transaction speed"
+    ],
+    "difficulty": "moderate",
+    "text": "What is the purpose of Bitcoin's difficulty adjustment?"
+  },
+  {
+    "answer": "Prevent deep reorgs",
+    "category": "Security",
+    "choices": [
+      "Prevent deep reorgs",
+      "Speed up sync",
+      "Reduce storage",
+      "Improve privacy"
+    ],
+    "difficulty": "moderate",
+    "text": "What is the purpose of checkpoints in Bitcoin Core?"
+  },
+  {
+    "answer": "Immutability",
+    "category": "Security",
+    "choices": [
+      "Privacy",
+      "Immutability",
+      "Scalability",
+      "Energy efficiency"
+    ],
+    "difficulty": "medium",
+    "text": "What security property does Bitcoin's proof-of-work provide?"
+  },
+  {
+    "answer": "6 confirmations",
+    "category": "Security",
+    "choices": [
+      "1 confirmation",
+      "3 confirmations",
+      "6 confirmations",
+      "12 confirmations"
+    ],
+    "difficulty": "medium",
+    "text": "What is the recommended number of confirmations for large Bitcoin transactions?"
+  },
+  {
+    "answer": "Controlling majority hash power",
+    "category": "Security",
+    "choices": [
+      "Stealing private keys",
+      "Controlling majority hash power",
+      "Hacking exchanges",
+      "Breaking cryptography"
+    ],
+    "difficulty": "medium",
+    "text": "What is a 51% attack in Bitcoin?"
+  },
+  {
+    "answer": "Network isolation",
+    "category": "Security",
+    "choices": [
+      "Mining centralization",
+      "Network isolation",
+      "Private key theft",
+      "Transaction malleability"
+    ],
+    "difficulty": "tough",
+    "text": "What is the eclipse attack vector in Bitcoin?"
+  },
+  {
+    "answer": "Breaking elliptic curve cryptography",
+    "category": "Security",
+    "choices": [
+      "Breaking transaction fees",
+      "Breaking elliptic curve cryptography",
+      "Breaking block timestamps",
+      "Breaking network connections"
+    ],
+    "difficulty": "hard",
+    "text": "What is a potential vulnerability of quantum computing to Bitcoin?"
+  },
+  {
+    "answer": "Block reward portion halves",
+    "category": "Economics",
+    "choices": [
+      "Revenue doubles",
+      "Revenue stays the same",
+      "Block reward portion halves",
+      "Mining stops"
+    ],
+    "difficulty": "easy",
+    "text": "What happens to Bitcoin miners' revenue during a halving event?"
+  },
+  {
+    "answer": "Auction mechanism",
+    "category": "Economics",
+    "choices": [
+      "Fixed pricing",
+      "Auction mechanism",
+      "Government regulation",
+      "Central planning"
+    ],
+    "difficulty": "moderate",
+    "text": "What is the economic concept behind Bitcoin's fee market?"
+  },
+  {
+    "answer": "Price valuation",
+    "category": "Economics",
+    "choices": [
+      "Transaction volume",
+      "Mining difficulty",
+      "Price valuation",
+      "Network adoption"
+    ],
+    "difficulty": "medium",
+    "text": "What is the Stock-to-Flow model used to predict about Bitcoin?"
+  },
+  {
+    "answer": "Approximately 0.8%",
+    "category": "Economics",
+    "choices": [
+      "0%",
+      "Approximately 0.8%",
+      "Approximately 1.7%",
+      "Approximately 3.2%"
+    ],
+    "difficulty": "medium",
+    "text": "What is Bitcoin's inflation rate after the 2024 halving?"
+  },
+  {
+    "answer": "Deflationary monetary policy",
+    "category": "Economics",
+    "choices": [
+      "Inflation targeting",
+      "Deflationary monetary policy",
+      "Keynesian economics",
+      "Fractional reserve banking"
+    ],
+    "difficulty": "medium",
+    "text": "What economic principle does Bitcoin's halving mechanism represent?"
+  },
+  {
+    "answer": "Every 210,000 blocks",
+    "category": "Economics",
+    "choices": [
+      "Every 2 years",
+      "Every 4 years",
+      "Every 6 years",
+      "Every 210,000 blocks"
+    ],
+    "difficulty": "tough",
+    "text": "How often does Bitcoin undergo a halving event?"
+  },
+  {
+    "answer": "Survival probability increases with age",
+    "category": "Economics",
+    "choices": [
+      "Network effects",
+      "Survival probability increases with age",
+      "Price volatility",
+      "Mining difficulty"
+    ],
+    "difficulty": "tough",
+    "text": "What is the Lindy effect in relation to Bitcoin?"
+  },
+  {
+    "answer": "Digital scarcity",
+    "category": "Economics",
+    "choices": [
+      "Infinite supply",
+      "Central bank backing",
+      "Digital scarcity",
+      "Government mandate"
+    ],
+    "difficulty": "hard",
+    "text": "What economic principle makes Bitcoin valuable?"
+  },
+  {
+    "answer": "ASICs",
+    "category": "Mining",
+    "choices": [
+      "CPUs",
+      "GPUs",
+      "FPGAs",
+      "ASICs"
+    ],
+    "difficulty": "easy",
+    "text": "What type of hardware is primarily used for Bitcoin mining today?"
+  },
+  {
+    "answer": "Difficulty increases",
+    "category": "Mining",
+    "choices": [
+      "Difficulty decreases",
+      "Difficulty increases",
+      "Difficulty remains the same",
+      "Mining stops temporarily"
+    ],
+    "difficulty": "easy",
+    "text": "What happens to the mining difficulty if blocks are mined too quickly?"
+  },
+  {
+    "answer": "Proof of Work",
+    "category": "Mining",
+    "choices": [
+      "Proof of Stake",
+      "Proof of Work",
+      "Delegated Proof of Stake",
+      "Proof of Authority"
+    ],
+    "difficulty": "easy",
+    "text": "What consensus algorithm does Bitcoin use?"
+  },
+  {
+    "answer": "10 minutes",
+    "category": "Mining",
+    "choices": [
+      "1 minute",
+      "5 minutes",
+      "10 minutes",
+      "15 minutes"
+    ],
+    "difficulty": "easy",
+    "text": "What is the target block time for Bitcoin?"
+  },
+  {
+    "answer": "Increase hash space",
+    "category": "Mining",
+    "choices": [
+      "Increase hash space",
+      "Improve security",
+      "Reduce energy consumption",
+      "Enable pool mining"
+    ],
+    "difficulty": "moderate",
+    "text": "What is the purpose of the extraNonce field in Bitcoin mining?"
+  },
+  {
+    "answer": "Block reward + transaction fees",
+    "category": "Mining",
+    "choices": [
+      "Fixed 50 BTC per block",
+      "Block reward + transaction fees",
+      "Only transaction fees",
+      "Variable based on difficulty"
+    ],
+    "difficulty": "medium",
+    "text": "What is the current Bitcoin mining reward structure?"
+  },
+  {
+    "answer": "Efficient work distribution",
+    "category": "Mining",
+    "choices": [
+      "Faster block propagation",
+      "Efficient work distribution",
+      "Lower bandwidth usage",
+      "Better security"
+    ],
+    "difficulty": "tough",
+    "text": "What is the significance of mining pools using the Stratum protocol?"
+  },
+  {
+    "answer": "ASIC miners",
+    "category": "Mining",
+    "choices": [
+      "CPU miners",
+      "GPU miners",
+      "FPGA miners",
+      "ASIC miners"
+    ],
+    "difficulty": "hard",
+    "text": "What is the most advanced type of Bitcoin mining hardware?"
+  },
+  {
+    "answer": "BitcoinCore",
+    "category": "Lightning",
+    "choices": [
+      "LND",
+      "C-Lightning",
+      "Eclair",
+      "BitcoinCore"
+    ],
+    "difficulty": "easy",
+    "text": "Which of these is NOT a Lightning Network implementation?"
+  },
+  {
+    "answer": "Privacy protection",
+    "category": "Lightning",
+    "choices": [
+      "Faster payments",
+      "Lower fees",
+      "Privacy protection",
+      "Channel capacity"
+    ],
+    "difficulty": "moderate",
+    "text": "What is the onion routing mechanism used in Lightning Network for?"
+  },
+  {
+    "answer": "2015",
+    "category": "Lightning",
+    "choices": [
+      "2014",
+      "2015",
+      "2016",
+      "2017"
+    ],
+    "difficulty": "moderate",
+    "text": "When was the lightning whitepaper first published?"
+  },
+  {
+    "answer": "Base fee + rate per sat",
+    "category": "Lightning",
+    "choices": [
+      "Fixed 1 satoshi",
+      "Percentage of amount",
+      "Base fee + rate per sat",
+      "No fees"
+    ],
+    "difficulty": "medium",
+    "text": "What is the typical fee structure for Lightning Network transactions?"
+  },
+  {
+    "answer": "Simplified payment flows",
+    "category": "Lightning",
+    "choices": [
+      "Channel opening automation",
+      "Simplified payment flows",
+      "Cross-chain swaps",
+      "Routing optimization"
+    ],
+    "difficulty": "tough",
+    "text": "What does LN-URL enable in Lightning Network?"
+  },
+  {
+    "answer": "Hash Time Lock Contract",
+    "category": "Lightning",
+    "choices": [
+      "Hash Time Lock Contract",
+      "High Transfer Low Cost",
+      "Hybrid Transaction Layer Component",
+      "Hash Transfer Lightning Channel"
+    ],
+    "difficulty": "tough",
+    "text": "What does HTLC stand for in Lightning Network context?"
+  },
+  {
+    "answer": "Ensuring both parties have skin in the game",
+    "category": "Lightning",
+    "choices": [
+      "Paying channel fees",
+      "Ensuring both parties have skin in the game",
+      "Storing backup data",
+      "Reducing transaction size"
+    ],
+    "difficulty": "tough",
+    "text": "What is the purpose of channel reserve in Lightning Network?"
+  },
+  {
+    "answer": "546 satoshis",
+    "category": "Lightning",
+    "choices": [
+      "1 satoshi",
+      "1000 satoshis",
+      "No minimum",
+      "546 satoshis"
+    ],
+    "difficulty": "hard",
+    "text": "What is the minimum amount of Bitcoin required to open a Lightning Network channel?"
+  },
+  {
+    "answer": "Common",
+    "category": "Ordinals",
+    "choices": [
+      "Common",
+      "Uncommon",
+      "Rare",
+      "Epic"
+    ],
+    "difficulty": "easy",
+    "text": "According to Ordinal theory, which satoshi type is most common?"
+  },
+  {
+    "answer": "Writing data to witness",
+    "category": "Ordinals",
+    "choices": [
+      "Mining new blocks",
+      "Writing data to witness",
+      "Creating new addresses",
+      "Validating transactions"
+    ],
+    "difficulty": "moderate",
+    "text": "What is the inscription process in Bitcoin Ordinals?"
+  },
+  {
+    "answer": "When it was mined",
+    "category": "Ordinals",
+    "choices": [
+      "Transaction fee",
+      "Block position",
+      "Mining difficulty",
+      "When it was mined"
+    ],
+    "difficulty": "medium",
+    "text": "What determines the rarity of a satoshi in Ordinal theory?"
+  },
+  {
+    "answer": "epic",
+    "category": "Ordinals",
+    "choices": [
+      "uncommon",
+      "rare",
+      "epic",
+      "fuck that bullshit"
+    ],
+    "difficulty": "medium",
+    "text": "According to Caset Rodomar's Ordinal Theory, the first satoshi of each difficulty adjustment period is known as"
+  },
+  {
+    "answer": "Taproot",
+    "category": "Ordinals",
+    "choices": [
+      "SegWit",
+      "Taproot",
+      "Lightning Network",
+      "P2SH"
+    ],
+    "difficulty": "tough",
+    "text": "Which Bitcoin upgrade enabled Ordinals to function efficiently?"
+  },
+  {
+    "answer": "4 MB",
+    "category": "Ordinals",
+    "choices": [
+      "80 bytes",
+      "4 MB",
+      "1 MB",
+      "No limit"
+    ],
+    "difficulty": "tough",
+    "text": "What is the maximum size of data that can be inscribed in a single Bitcoin Ordinal?"
+  },
+  {
+    "answer": "P2TR",
+    "category": "Ordinals",
+    "choices": [
+      "P2SH",
+      "P2PKH",
+      "P2TR",
+      "P2WPKH"
+    ],
+    "difficulty": "hard",
+    "text": "Ordinals use which type of Bitcoin script to store data?"
+  },
+  {
+    "answer": "Unspent Transaction Output",
+    "category": "Protocol",
+    "choices": [
+      "User Transaction eXtended Output",
+      "Unspent Transaction Output",
+      "Universal Transfer eXchange Object",
+      "Unique Transaction eXecution Order"
+    ],
+    "difficulty": "easy",
+    "text": "What is a UTXO in Bitcoin?"
+  },
+  {
+    "answer": "Replace unconfirmed transactions",
+    "category": "Protocol",
+    "choices": [
+      "Replace unconfirmed transactions",
+      "Reduce transaction fees",
+      "Speed up confirmations",
+      "Prevent double spending"
+    ],
+    "difficulty": "moderate",
+    "text": "What is the purpose of BIP 125 (RBF)?"
+  },
+  {
+    "answer": "Preventing spam outputs",
+    "category": "Protocol",
+    "choices": [
+      "Mining reward calculation",
+      "Preventing spam outputs",
+      "Block size limitation",
+      "Transaction prioritization"
+    ],
+    "difficulty": "medium",
+    "text": "What is the purpose of Bitcoin's dust threshold?"
+  },
+  {
+    "answer": "1 sat/vbyte",
+    "category": "Protocol",
+    "choices": [
+      "1 sat/byte",
+      "1 sat/vbyte",
+      "10 sats/vbyte",
+      "No minimum"
+    ],
+    "difficulty": "medium",
+    "text": "What is the minimum relay fee in Bitcoin?"
+  },
+  {
+    "answer": "Supports BIP 68 relative timelock",
+    "category": "Protocol",
+    "choices": [
+      "Enables SegWit",
+      "Supports BIP 68 relative timelock",
+      "Reduces transaction size",
+      "Improves security"
+    ],
+    "difficulty": "tough",
+    "text": "What is the significance of transaction version 2 in Bitcoin?"
+  },
+  {
+    "answer": "No limit within block size",
+    "category": "Protocol",
+    "choices": [
+      "255",
+      "65,535",
+      "4,294,967,295",
+      "No limit within block size"
+    ],
+    "difficulty": "hard",
+    "text": "What is the maximum number of inputs allowed in a single Bitcoin transaction?"
+  },
+  {
+    "answer": "Time-locked transactions",
+    "category": "Protocol",
+    "choices": [
+      "Transaction fees",
+      "Preventing replay attacks",
+      "Time-locked transactions",
+      "Block confirmation"
+    ],
+    "difficulty": "hard",
+    "text": "What is the locktime field used for in Bitcoin transactions?"
+  }
+]

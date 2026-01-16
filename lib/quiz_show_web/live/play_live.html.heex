@@ -1,0 +1,593 @@
+<div id="play-session" phx-hook="PlaySession">
+  <%= cond do %>
+    <% @current_game != nil && @player_id != nil -> %>
+      <!-- Game Playing Interface -->
+      <div class="min-h-screen bg-black p-4">
+        <!-- Multiple Choice Question Overlay for Play-Along Audience -->
+        <%= if @current_question && @can_answer && @player_id do %>
+          <div class="fixed inset-0 bg-black flex flex-col z-50">
+            <!-- Mobile Header with Category and Timer on Yellow Background -->
+            <div class="bg-brand-yellow text-black p-4 flex items-center justify-between">
+              <div class="flex-1">
+                <h2 class="text-lg sm:text-xl font-bold truncate">
+                  {get_category_name(@current_question, @categories)}
+                </h2>
+                <div class="text-sm font-medium mt-1">
+                  Score: ₿{get_player_score(@current_game.players, @player_id)}
+                  <%= if get_audience_rank(@audience_leaderboard, @player_id) do %>
+                    • Rank: #{get_audience_rank(@audience_leaderboard, @player_id)}
+                  <% end %>
+                </div>
+              </div>
+              <%= if @current_question && !@current_question.answered && @time_remaining do %>
+                <div class={
+                "text-2xl font-bold ml-4 #{
+                  if @time_remaining <= 5, do: "text-red-600", else: "text-black"
+                }"
+              }>
+                  {@time_remaining}s
+                </div>
+              <% end %>
+            </div>
+            
+<!-- Question Content -->
+            <div class="flex-1 p-4 sm:p-6 overflow-y-auto">
+              <div class="text-white text-xl sm:text-2xl md:text-3xl font-bold mb-6 sm:mb-8 text-center leading-tight">
+                {@current_question.text}
+              </div>
+              
+<!-- Large Touch-Friendly Answer Buttons -->
+              <%= if @current_question.choices && length(@current_question.choices) > 0 && !@current_question.answered && !@answer_submitted do %>
+                <div class="space-y-4 mb-6">
+                  <%= for {choice, index} <- Enum.with_index(@current_question.choices) do %>
+                    <button
+                      phx-click="select_answer"
+                      phx-value-answer={choice}
+                      disabled={@current_question.answered || @answer_submitted}
+                      class={[
+                        "w-full p-6 sm:p-8 text-lg sm:text-2xl font-bold rounded-2xl transition-all duration-200 border-4 active:scale-[0.97] touch-manipulation shadow-xl min-h-[80px] sm:min-h-[90px] flex items-center justify-center leading-tight",
+                        if(@selected_answer == choice,
+                          do:
+                            "bg-brand-yellow text-black border-brand-yellow scale-[1.03] shadow-2xl",
+                          else:
+                            "bg-[#2a2a2a] text-white border-[#444] hover:bg-[#333] hover:border-brand-yellow/50"
+                        )
+                      ]}
+                      style="WebkitTapHighlightColor: transparent"
+                    >
+                      <span class="text-center px-4">{choice}</span>
+                    </button>
+                  <% end %>
+                </div>
+              <% end %>
+              
+<!-- Submit Button -->
+              <%= if !@current_question.answered && !@answer_submitted do %>
+                <button
+                  phx-click="submit_answer"
+                  phx-value-answer={@selected_answer || ""}
+                  disabled={!@selected_answer}
+                  class={[
+                    "w-full p-4 sm:p-6 text-lg sm:text-xl font-bold rounded-xl transition-all duration-200 min-h-[60px] sm:min-h-[70px] touch-manipulation active:scale-[0.98]",
+                    if(@selected_answer,
+                      do:
+                        "bg-brand-yellow text-black hover:bg-brand-yellow/90 shadow-lg border-2 border-brand-yellow",
+                      else: "bg-[#444] text-gray-400 cursor-not-allowed border-2 border-gray-600"
+                    )
+                  ]}
+                  style="WebkitTapHighlightColor: transparent"
+                >
+                  Submit Answer
+                </button>
+              <% end %>
+              
+<!-- Answer Submitted State -->
+              <%= if @answer_submitted && !@current_question.answered do %>
+                <div class="w-full p-6 text-center bg-green-600/20 border-2 border-green-500 rounded-xl">
+                  <div class="text-green-400 text-xl font-bold mb-2">✓ Answer Submitted!</div>
+                  <div class="text-white">Waiting for question to close...</div>
+                </div>
+              <% end %>
+              
+<!-- Answer Reveal with Personal Results -->
+              <%= if @current_question.answered do %>
+                <div class="flex flex-col items-center mt-6 sm:mt-8 w-full px-2 space-y-6">
+                  <div class="w-full">
+                    <div class="text-brand-yellow text-base sm:text-lg font-bold mb-3 text-center">
+                      Correct Answer:
+                    </div>
+                    <div class="bg-[#acd9b7] text-black text-lg sm:text-2xl font-bold rounded-xl px-4 sm:px-8 py-4 sm:py-6 shadow-lg w-full text-center leading-tight">
+                      {@current_question.answer}
+                    </div>
+                    
+<!-- Show player's answer result if they submitted -->
+                    <%= if @selected_answer do %>
+                      <div class="mt-4 p-4 bg-[#333] rounded-xl w-full text-center border border-brand-yellow/30">
+                        <div class="text-white text-sm sm:text-base mb-1">
+                          <span class="font-semibold">Your answer:</span> {@selected_answer}
+                        </div>
+                        <div class={[
+                          "text-sm sm:text-base font-bold",
+                          if(@selected_answer == @current_question.answer,
+                            do: "text-green-400",
+                            else: "text-red-400"
+                          )
+                        ]}>
+                          {if @selected_answer == @current_question.answer,
+                            do: "✅ Correct!",
+                            else: "❌ Incorrect"}
+                        </div>
+                      </div>
+                    <% end %>
+                  </div>
+                  
+<!-- Player Answer Statistics -->
+                  <%= if @player_stats && Map.get(@player_stats, :total_answers, 0) > 0 do %>
+                    <div class="w-full">
+                      <div class="text-brand-yellow text-base sm:text-lg font-bold mb-3 text-center">
+                        Your Answer Statistics:
+                      </div>
+                      <div class="bg-[#333] rounded-xl p-4 sm:p-6 border border-brand-yellow/30">
+                        <div class="flex justify-between items-center mb-2">
+                          <span class="text-white">Questions Answered:</span>
+                          <span class="text-brand-yellow font-bold">
+                            {@player_stats.total_answers}
+                          </span>
+                        </div>
+                        <div class="flex justify-between items-center mb-2">
+                          <span class="text-white">Correct:</span>
+                          <span class="text-green-400 font-bold">
+                            {@player_stats.correct_answers} ({@player_stats.correct_percentage}%)
+                          </span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                          <span class="text-white">Incorrect:</span>
+                          <span class="text-red-400 font-bold">
+                            {@player_stats.incorrect_answers}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+        
+<!-- Final Jeopardy Interface -->
+        <%= if @current_game.status == :final_jeopardy && @current_game.final_jeopardy && @player_id do %>
+          <div class="fixed inset-0 bg-gradient-to-br from-black via-[#181818] to-black flex items-center justify-center p-4 z-50">
+            <!-- Subtle vignette effect -->
+            <div
+              class="absolute inset-0 pointer-events-none"
+              style="background: radial-gradient(ellipse at center, rgba(255,215,64,0.08) 0%,rgba(0,0,0,0.95) 80%)"
+            >
+            </div>
+
+            <div class="relative z-10 w-full max-w-2xl mx-auto">
+              <!-- Final Jeopardy Label -->
+              <div class="flex justify-center mb-4">
+                <div class="flex items-center gap-3 bg-gradient-to-r from-[#FFD700] via-[#FFB800] to-[#FFD700] text-black px-6 py-2 rounded-t-2xl shadow-lg uppercase tracking-widest font-extrabold text-base border-b-4 border-brand-yellow drop-shadow-lg">
+                  ⚡ Final Jeopardy ⚡
+                </div>
+              </div>
+              
+<!-- Main Card -->
+              <div
+                class="bg-[#181818] border-4 border-brand-yellow rounded-3xl shadow-2xl px-6 py-8 flex flex-col items-center relative"
+                style="box-shadow: 0 0 60px 0 rgba(255,215,64,0.15)"
+              >
+                <!-- Category -->
+                <div class="mb-6">
+                  <span class="uppercase tracking-widest text-sm font-semibold text-brand-yellow/80 block text-center mb-1">
+                    Category
+                  </span>
+                  <span class="text-2xl md:text-3xl font-extrabold text-brand-yellow text-center block drop-shadow-lg">
+                    {@current_game.final_jeopardy.category}
+                  </span>
+                </div>
+                
+<!-- Player Info -->
+                <div class="mb-6 text-center">
+                  <div class="text-white text-lg">
+                    Your Current Score:
+                    <span class="font-bold text-brand-yellow">
+                      ₿{get_player_score(@current_game.players, @player_id)}
+                    </span>
+                  </div>
+                </div>
+                
+<!-- Step 1: Wager Input -->
+                <%= if !@wager_submitted do %>
+                  <div class="w-full max-w-md">
+                    <h3 class="text-white text-xl mb-4 text-center">Enter Your Wager</h3>
+                    <p class="text-white/70 text-sm mb-4 text-center">
+                      You can wager up to your current score
+                    </p>
+
+                    <.form for={%{}} phx-submit="submit_final_jeopardy_wager" class="space-y-4">
+                      <input
+                        type="number"
+                        name="wager"
+                        value={@final_jeopardy_wager}
+                        phx-change="update_final_jeopardy_wager"
+                        placeholder="Enter wager amount"
+                        class="w-full bg-black text-white text-lg px-4 py-3 rounded-xl border-2 border-brand-yellow/40 focus:border-brand-yellow focus:outline-none text-center"
+                        min="0"
+                        max={max(get_player_score(@current_game.players, @player_id), 1000)}
+                        required
+                      />
+                      <button
+                        type="submit"
+                        disabled={@final_jeopardy_wager == ""}
+                        class="w-full bg-brand-yellow text-black font-bold px-6 py-3 rounded-xl hover:bg-yellow-400 transition-colors text-lg disabled:opacity-50"
+                      >
+                        Submit Wager
+                      </button>
+                    </.form>
+                  </div>
+                <% end %>
+                
+<!-- Step 2: Wait for Question -->
+                <%= if @wager_submitted && !@current_game.final_jeopardy.is_revealed do %>
+                  <div class="text-center">
+                    <div class="text-white text-xl mb-2">Wager Submitted!</div>
+                    <div class="text-brand-yellow text-lg font-bold mb-4">
+                      ₿{@final_jeopardy_wager}
+                    </div>
+                    <div class="text-white/70">Waiting for question to be revealed...</div>
+                  </div>
+                <% end %>
+                
+<!-- Step 3: Question and Answer Input -->
+                <%= if @wager_submitted && @current_game.final_jeopardy.is_revealed && !@current_game.final_jeopardy.is_answered do %>
+                  <div class="w-full max-w-2xl">
+                    <!-- Question -->
+                    <div class="mb-6">
+                      <div class="text-white text-xl md:text-2xl font-bold text-center mb-4 leading-tight">
+                        {@current_game.final_jeopardy.question}
+                      </div>
+                    </div>
+                    
+<!-- Timer -->
+                    <%= if @final_jeopardy_time_remaining && @final_jeopardy_time_remaining > 0 do %>
+                      <div class="flex flex-col items-center mb-6">
+                        <div class="font-extrabold text-4xl md:text-5xl text-brand-yellow drop-shadow-lg transition-colors duration-300 animate-pulse">
+                          {@final_jeopardy_time_remaining}<span class="text-2xl font-bold ml-1">s</span>
+                        </div>
+                        <div class="mt-1 text-brand-yellow/70 text-sm tracking-widest uppercase">
+                          Time Remaining
+                        </div>
+                      </div>
+                    <% end %>
+                    
+<!-- Answer Choices -->
+                    <%= if !@fj_answer_submitted do %>
+                      <!-- Get the Final Jeopardy question from the Final_Jeopardy category -->
+                      <% final_jeopardy_question = get_final_jeopardy_question(@current_game) %>
+                      <%= if final_jeopardy_question && final_jeopardy_question.choices && length(final_jeopardy_question.choices) > 0 do %>
+                        <!-- Multiple Choice Buttons -->
+                        <div class="space-y-4 mb-6">
+                          <%= for {choice, index} <- Enum.with_index(final_jeopardy_question.choices) do %>
+                            <button
+                              phx-click="select_final_jeopardy_answer"
+                              phx-value-answer={choice}
+                              disabled={@fj_answer_submitted}
+                              class={[
+                                "w-full p-6 sm:p-8 text-lg sm:text-2xl font-bold rounded-2xl transition-all duration-200 border-4 active:scale-[0.97] touch-manipulation shadow-xl min-h-[80px] sm:min-h-[90px] flex items-center justify-center leading-tight",
+                                if(@final_jeopardy_answer == choice,
+                                  do:
+                                    "bg-brand-yellow text-black border-brand-yellow scale-[1.03] shadow-2xl",
+                                  else:
+                                    "bg-black text-white border-brand-yellow/30 hover:border-brand-yellow hover:scale-[1.02] hover:shadow-2xl"
+                                )
+                              ]}
+                              style="WebkitTapHighlightColor: transparent"
+                            >
+                              {choice}
+                            </button>
+                          <% end %>
+                        </div>
+                        
+<!-- Submit Button -->
+                        <button
+                          phx-click="submit_final_jeopardy_answer"
+                          disabled={@final_jeopardy_answer == ""}
+                          class="w-full bg-brand-yellow text-black font-bold px-6 py-3 rounded-xl hover:bg-yellow-400 transition-colors text-lg disabled:opacity-50"
+                        >
+                          Submit Answer
+                        </button>
+                      <% else %>
+                        <!-- Fallback to text input if no choices available -->
+                        <.form
+                          for={%{}}
+                          phx-submit="submit_final_jeopardy_answer"
+                          class="space-y-4"
+                        >
+                          <input
+                            type="text"
+                            name="answer"
+                            value={@final_jeopardy_answer}
+                            phx-change="update_final_jeopardy_answer"
+                            placeholder="Enter your answer"
+                            class="w-full bg-black text-white text-lg px-4 py-3 rounded-xl border-2 border-brand-yellow/40 focus:border-brand-yellow focus:outline-none"
+                            required
+                          />
+                          <button
+                            type="submit"
+                            disabled={@final_jeopardy_answer == ""}
+                            class="w-full bg-brand-yellow text-black font-bold px-6 py-3 rounded-xl hover:bg-yellow-400 transition-colors text-lg disabled:opacity-50"
+                          >
+                            Submit Answer
+                          </button>
+                        </.form>
+                      <% end %>
+                    <% else %>
+                      <div class="text-center">
+                        <div class="text-green-400 text-xl font-bold mb-2">
+                          ✓ Answer Submitted!
+                        </div>
+                        <div class="text-white">
+                          Your answer:
+                          <span class="font-bold text-brand-yellow">
+                            {@final_jeopardy_answer}
+                          </span>
+                        </div>
+                      </div>
+                    <% end %>
+                  </div>
+                <% end %>
+                
+<!-- Step 4: Answer Revealed -->
+                <%= if @current_game.final_jeopardy.is_answered do %>
+                  <div class="w-full text-center">
+                    <div class="mb-6">
+                      <div class="inline-block px-6 py-3 rounded-2xl bg-gradient-to-r from-[#FFD700]/80 via-[#FFB800]/90 to-[#FFD700]/80 shadow-2xl border-4 border-brand-yellow">
+                        <span class="text-xl md:text-2xl font-extrabold text-black tracking-wide">
+                          Answer:
+                        </span>
+                        <span class="ml-3 text-xl md:text-2xl font-extrabold text-brand-yellow">
+                          {@current_game.final_jeopardy.answer}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="text-white">
+                      <div class="mb-2">
+                        Your wager:
+                        <span class="font-bold text-brand-yellow">₿{@final_jeopardy_wager}</span>
+                      </div>
+                      <div class="mb-2">
+                        Your answer:
+                        <span class="font-bold text-brand-yellow">{@final_jeopardy_answer}</span>
+                      </div>
+                      <div class="text-lg">
+                        Final Score:
+                        <span class="font-bold text-brand-yellow">
+                          ₿{get_player_score(@current_game.players, @player_id)}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        
+<!-- Session Restoration Notification -->
+        <%= if @session_restored do %>
+          <div class="fixed top-0 left-0 right-0 bg-green-500 text-white p-3 text-center z-40 text-sm">
+            ✅ Welcome back! Your session has been restored.
+            <button class="ml-2 underline" phx-click="clear_session_notification">Dismiss</button>
+          </div>
+        <% end %>
+        
+<!-- Connection Status Indicators -->
+        <%= if @connection_lost do %>
+          <div class="fixed top-0 left-0 right-0 bg-red-500 text-white p-3 text-center z-40 text-sm">
+            ⚠️ Connection lost. Attempting to reconnect...
+          </div>
+        <% end %>
+
+        <%= if @reconnecting do %>
+          <div class="fixed top-0 left-0 right-0 bg-blue-500 text-white p-3 text-center z-40 text-sm">
+            🔄 Reconnecting to game...
+          </div>
+        <% end %>
+        
+<!-- Game viewing content when no question is active -->
+        <%= if !@current_question do %>
+          <div class="max-w-4xl mx-auto">
+            <!-- Game Header -->
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-6 md:gap-0">
+              <img src="/images/secondary-logo-white.svg" alt="Vexl Logo" class="h-16" />
+              <div class="flex flex-col md:flex-row items-center gap-4 md:gap-8">
+                <div class="text-right">
+                  <p class="text-brand-yellow text-xl font-bold">Game Code</p>
+                  <p class="text-white text-2xl tracking-widest">{@current_game.code}</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-brand-yellow text-xl font-bold">Status</p>
+                  <p class="text-white text-2xl">{format_game_status(@game_status)}</p>
+                </div>
+              </div>
+            </div>
+            
+<!-- Player Info -->
+            <div class="bg-gradient-to-r from-brand-yellow/20 to-brand-yellow/10 border-2 border-brand-yellow/50 rounded-xl p-4 mb-6">
+              <div class="text-center">
+                <div class="text-brand-yellow text-lg font-bold mb-2">Your Score</div>
+                <div class="text-white text-3xl font-extrabold">
+                  ₿{get_player_score(@current_game.players, @player_id)}
+                </div>
+                <%= if get_audience_rank(@audience_leaderboard, @player_id) do %>
+                  <div class="text-white text-lg mt-2">
+                    Rank: #{get_audience_rank(@audience_leaderboard, @player_id)}
+                  </div>
+                <% end %>
+              </div>
+            </div>
+            
+<!-- Game Status -->
+            <div class="text-center mb-8">
+              <h1 class="text-4xl md:text-6xl font-extrabold text-brand-yellow mb-4 drop-shadow-lg">
+                <%= cond do %>
+                  <% @game_status == :waiting -> %>
+                    Waiting for Game to Start
+                  <% @game_status == :finished -> %>
+                    Game Over!
+                  <% true -> %>
+                    Round {if @current_game, do: @current_game.round || 1, else: 1}
+                <% end %>
+              </h1>
+              <p class="text-xl text-white">Ready to answer questions!</p>
+            </div>
+            
+<!-- Audience Leaderboard Preview -->
+            <%= if length(@audience_leaderboard) > 0 do %>
+              <div class="bg-gradient-to-br from-[#181818] to-[#222] rounded-2xl p-6 shadow-2xl border-2 border-brand-yellow/30">
+                <h2 class="text-xl font-bold text-brand-yellow mb-4 text-center">
+                  Top Audience Players
+                </h2>
+                <div class="flex flex-col gap-3">
+                  <%= for {player, index} <- Enum.with_index(Enum.take(@audience_leaderboard, 5)) do %>
+                    <% is_current_player = player.id == @player_id %>
+                    <div class={[
+                      "flex items-center justify-between p-3 rounded-xl",
+                      if(is_current_player,
+                        do: "bg-brand-yellow/20 border-2 border-brand-yellow",
+                        else: "bg-[#333] border border-gray-600"
+                      )
+                    ]}>
+                      <div class="flex items-center gap-3">
+                        <div class={[
+                          "w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold",
+                          if(is_current_player,
+                            do: "bg-brand-yellow text-black",
+                            else: "bg-gray-600 text-white"
+                          )
+                        ]}>
+                          #{index + 1}
+                        </div>
+                        <div class={[
+                          "font-bold",
+                          if(is_current_player, do: "text-brand-yellow", else: "text-white")
+                        ]}>
+                          {player.name}
+                          <%= if is_current_player do %>
+                            <span class="text-sm"> (You)</span>
+                          <% end %>
+                        </div>
+                      </div>
+                      <div class={[
+                        "font-bold",
+                        if(is_current_player, do: "text-brand-yellow", else: "text-white")
+                      ]}>
+                        ₿{format_score(player.score)}
+                      </div>
+                    </div>
+                  <% end %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% true -> %>
+      <!-- Join Game Screen -->
+      <div class="min-h-screen bg-black flex items-center justify-center p-4 full-height scrollable-content">
+        <div class="bg-[#232323] p-6 sm:p-10 rounded-2xl shadow-2xl border-2 border-brand-yellow/30 max-w-md w-full flex flex-col items-center">
+          <img
+            src="/images/secondary-logo-white.svg"
+            alt="Vexl Logo"
+            class="h-16 sm:h-20 mb-6 sm:mb-8"
+          />
+          <div class="w-full flex flex-col gap-4 sm:gap-6">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold mb-3 sm:mb-4 text-brand-yellow flex items-center gap-2 justify-center tracking-wide">
+                <img src="/images/white-glasses.svg" alt="Join Game" class="h-6 sm:h-7" />
+                🎮 Play Along
+              </h2>
+
+              <.form for={%{}} phx-submit="join_game" class="space-y-4">
+                <!-- Name Input -->
+                <div class="mb-4">
+                  <label class="block text-brand-yellow text-sm font-semibold mb-2">
+                    Your Name
+                  </label>
+                  <input
+                    type="text"
+                    name="player_name"
+                    placeholder="Enter your name"
+                    value={@player_name}
+                    class="w-full bg-black text-white px-4 py-3 rounded-xl border-2 border-brand-yellow/40 focus:border-brand-yellow focus:outline-none shadow-inner touch-manipulation"
+                    style="WebkitTapHighlightColor: transparent; font-size: 16px;"
+                    required
+                  />
+                </div>
+                
+<!-- Game Code Input -->
+                <div class="mb-6">
+                  <label class="block text-brand-yellow text-sm font-semibold mb-2">
+                    Game Code
+                  </label>
+                  <input
+                    type="text"
+                    name="game_code"
+                    placeholder="Enter game code"
+                    value={@game_code}
+                    class="w-full bg-black text-white px-4 py-3 rounded-xl border-2 border-brand-yellow/40 focus:border-brand-yellow focus:outline-none shadow-inner touch-manipulation uppercase tracking-widest text-center"
+                    style="WebkitTapHighlightColor: transparent; font-size: 16px;"
+                    maxlength="4"
+                    required
+                  />
+                </div>
+                
+<!-- Join Button -->
+                <button
+                  type="submit"
+                  disabled={@joining_game}
+                  class={
+                    if @joining_game do
+                      "w-full bg-gray-600 text-gray-400 cursor-not-allowed border-gray-600 font-extrabold text-base py-3 rounded-xl border-2"
+                    else
+                      "w-full bg-brand-yellow text-black hover:bg-[#fccd6c]/90 border-brand-yellow font-extrabold text-base py-3 rounded-xl transition-all duration-200 shadow-lg touch-manipulation active:scale-[0.98] border-2"
+                    end
+                  }
+                  style="WebkitTapHighlightColor: transparent"
+                >
+                  {if @joining_game, do: "✓ Joining...", else: "✓ Join Game"}
+                </button>
+              </.form>
+              
+<!-- Back Button -->
+              <a
+                href="/audience"
+                class="w-full bg-transparent text-brand-yellow font-medium text-base py-3 rounded-xl hover:bg-brand-yellow/10 transition-all duration-200 border border-brand-yellow/30 touch-manipulation active:scale-[0.98] mt-4 inline-block text-center"
+                style="WebkitTapHighlightColor: transparent"
+              >
+                ← Back
+              </a>
+              
+<!-- Session restore notice (will be handled by JavaScript hook) -->
+              <div id="session-restore-notice" class="mt-4 hidden">
+                <div class="p-4 bg-blue-500/20 border border-blue-400 rounded-xl text-center">
+                  <p class="text-blue-300 text-sm mb-3">
+                    You have an active game session
+                  </p>
+                  <button
+                    id="restore-session-btn"
+                    class="w-full bg-blue-500 text-white font-bold py-3 rounded-xl hover:bg-blue-600 transition-colors"
+                  >
+                    Return to Game
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  <% end %>
+</div>

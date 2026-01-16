@@ -1,0 +1,554 @@
+[
+  {
+    "category": "Geschichte",
+    "text": "In diesem Jahr wurde das Bitcoin Whitepaper veröffentlicht",
+    "choices": [
+      "2007",
+      "2008",
+      "2009",
+      "2010"
+    ],
+    "answer": "2008",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Geschichte",
+    "text": "In diesem Jahr wurde der Blocktrainer YouTube Kanal erstellt",
+    "choices": [
+      "2015",
+      "2018",
+      "2020",
+      "2021"
+    ],
+    "answer": "2018",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Geschichte",
+    "text": "In diesem Jahr wurde das Lightning Whitepaper veröffentlicht",
+    "choices": [
+      "2012",
+      "2014",
+      "2016",
+      "2018"
+    ],
+    "answer": "2016",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Geschichte",
+    "text": "In diesem Jahr wurde das BitVM Whitepaper veröffentlicht",
+    "choices": [
+      "2020",
+      "2021",
+      "2022",
+      "2023"
+    ],
+    "answer": "2023",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Geschichte",
+    "text": "In diesem Jahr wurde das Pegged Sidechains (Vorgänger von Liquid) Whitepaper veröffentlicht",
+    "choices": [
+      "2011",
+      "2012",
+      "2013",
+      "2014"
+    ],
+    "answer": "2014",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Allgemein",
+    "text": "Nur soviele Bitcoin wird es in etwa geben",
+    "choices": [
+      "19 Millionen",
+      "20 Millionen",
+      "21 Millionen",
+      "22 Millionen"
+    ],
+    "answer": "21 Millionen",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Allgemein",
+    "text": "Soviele Blöcke sind zwischen zwei Difficulty Adjustments",
+    "choices": [
+      "144",
+      "2016",
+      "4320",
+      "52560"
+    ],
+    "answer": "2016",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Allgemein",
+    "text": "Das ist der Name des ersten Bitcoin Blocks",
+    "choices": [
+      "Genesis",
+      "Exodus",
+      "Levitikus",
+      "Numeri"
+    ],
+    "answer": "Genesis",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Allgemein",
+    "text": "In etwa soviele On-Chain Bitcoin Transaktionen gab es",
+    "choices": [
+      "800 Millionen",
+      "1 Milliarde",
+      "1,2 Milliarden",
+      "1,4 Milliarden"
+    ],
+    "answer": "1,2 Milliarden",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Allgemein",
+    "text": "Wir benutzen dieses Gerät zum verifizieren von Transaktionen und der Blockchain",
+    "choices": [
+      "Node",
+      "Miner",
+      "Hardware Signer",
+      "Steel Wallet"
+    ],
+    "answer": "Node",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Lightning",
+    "text": "So viele HTLCs pro Richtung kann ein Channel maximal haben",
+    "choices": [
+      "1",
+      "42",
+      "483",
+      "unendlich"
+    ],
+    "answer": "483",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Lightning",
+    "text": "Das ist die beliebteste self-custodial Lightning Wallet aus Frankreich",
+    "choices": [
+      "Wallet of Satoshi",
+      "Blink",
+      "2016",
+      "Phoenix"
+    ],
+    "answer": "Phoenix",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Lightning",
+    "text": "Das ist die kleinste Einheit von Bitcoin im Lightning Netzwerk",
+    "choices": [
+      "Bits",
+      "millibitcoin",
+      "millisatoshi",
+      "satoshi"
+    ],
+    "answer": "millisatoshi",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Lightning",
+    "text": "BOLT ist das Akronym hierfür",
+    "choices": [
+      "Blockchain Online Lightning Technology",
+      "Basis of Lightning Technology",
+      "Blockstream Original Liquid Technology",
+      "Bitcoin On Lightning Technology"
+    ],
+    "answer": "Basis of Lightning Technology",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Lightning",
+    "text": "In diesem Zwei-Parteien-Konstrukt wird Bitcoin gesperrt, um schnelle und günstige Zahlungen zu ermöglichen",
+    "choices": [
+      "Invoice",
+      "Node",
+      "Seeds",
+      "Channel"
+    ],
+    "answer": "Channel",
+    "difficulty": "easy"
+  },
+  {
+    "category": "BIPs",
+    "text": "Mit diesem BIP wurde eine Liste von 2048 Worten eingeführt",
+    "choices": [
+      "Bip 1",
+      "Bip 39",
+      "Bip 77",
+      "Bip 360"
+    ],
+    "answer": "Bip 39",
+    "difficulty": "easy"
+  },
+  {
+    "category": "BIPs",
+    "text": "Dieser OP Code wird verwendet um einen zeitgesperrten Fidelity Bond zu erstellen",
+    "choices": [
+      "OP_CAT",
+      "OP_CLTV",
+      "OP_CSV",
+      "OP_MUL"
+    ],
+    "answer": "OP_CLTV",
+    "difficulty": "hard"
+  },
+  {
+    "category": "BIPs",
+    "text": "Diese Leute können ein BIP in Bitcoin Core mergen",
+    "choices": [
+      "Jeder",
+      "Maintainer",
+      "Reviewer",
+      "Entertainer"
+    ],
+    "answer": "Maintainer",
+    "difficulty": "medium"
+  },
+  {
+    "category": "BIPs",
+    "text": "Mit BIP42 wurde diese Eigenschaft von Bitcoin erst festgehalten",
+    "choices": [
+      "Fungibilität",
+      "Begrenztheit",
+      "Haltbarkeit",
+      "Tragbarkeit"
+    ],
+    "answer": "Begrenztheit",
+    "difficulty": "tough"
+  },
+  {
+    "category": "BIPs",
+    "text": "Dafür steht die Abkürzung BIP",
+    "choices": [
+      "Bitcoin Implementation Possibilities",
+      "Bitcoin Integration Protocol",
+      "Basic Improvement Protocol",
+      "Bitcoin Improvement Proposal"
+    ],
+    "answer": "Bitcoin Improvement Proposal",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Final_Jeopardy",
+    "text": "Dies ist der Name der gemeinsamen Bitcoin Company von Kristian und Roman",
+    "choices": [
+      "Terahash",
+      "Terafresh",
+      "Blockhash",
+      "Backlash"
+    ],
+    "answer": "Terahash",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Preis",
+    "text": "Bei einem Preis von 200.000€ erhalte ich für 500€ nur noch soviele Bitcoin",
+    "choices": [
+      "0,0025",
+      "0,005",
+      "0,025",
+      "0,05"
+    ],
+    "answer": "0,0025",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Preis",
+    "text": "In diesem Jahr erreichte Bitcoin zum ersten mal die Marke von $1000",
+    "choices": [
+      "2011",
+      "2012",
+      "2013",
+      "2014"
+    ],
+    "answer": "2013",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Preis",
+    "text": "In diesem Jahr erreichte Bitcoin zum ersten mal die Marke von $100.000",
+    "choices": [
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "answer": "2024",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Preis",
+    "text": "Soviele Bitcoin zahlte Laszlo Hanyecz am 22. Mai für eine Pizza",
+    "choices": [
+      "5000",
+      "10000",
+      "20000",
+      "50000"
+    ],
+    "answer": "5000",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Preis",
+    "text": "Soviele Bitcoin musste 2013 Michael Tozoni für einen $22000 teuren Toyota zahlen",
+    "choices": [
+      "10",
+      "100",
+      "1000",
+      "10000"
+    ],
+    "answer": "10000",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Legends",
+    "text": "Dies war das erste physische Geschäft in dem Bitcoin akzeptiert wurde",
+    "choices": [
+      "Room 77 in Berlin",
+      "Rise Bakery in North Carolina",
+      "EVR bar in NYC",
+      "Meze Grill in NYC"
+    ],
+    "answer": "Room 77 in Berlin",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Legends",
+    "text": "Dieser Franzose schrieb: This is lies I will make you obsolete",
+    "choices": [
+      "Nicolas Bacca",
+      "Thomas Voegtlin",
+      "Nicolas Dorier",
+      "Kevin Loaec"
+    ],
+    "answer": "Nicolas Dorier",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Legends",
+    "text": "Unter diesem Pseudonym gründete Ross Ulbricht 2011 Silk Road",
+    "choices": [
+      "Inigo Montoya",
+      "Dread Pirate Roberts",
+      "Buttercup",
+      "Vizzini"
+    ],
+    "answer": "Dread Pirate Roberts",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Legends",
+    "text": "Er schrieb das Cypherpunk Manifesto",
+    "choices": [
+      "Eric Wall",
+      "Eric Hughes",
+      "Timothy C. May",
+      "John Gilmore"
+    ],
+    "answer": "Eric Hughes",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Legends",
+    "text": "Er erhielt die erste Bitcoin Transaktion von Satoshi",
+    "choices": [
+      "Harold Finney",
+      "Dustin Tremmel",
+      "Adam Back",
+      "Wei Dai"
+    ],
+    "answer": "Harold Finney",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Sponsors",
+    "text": "Das war der weltweit ersten Song über Bitcoin gesungen vom Gründer von Coinfinity",
+    "choices": [
+      "Brocken Clocks",
+      "Shiny Rocks",
+      "Inside the Blocks",
+      "Alpaca Socks"
+    ],
+    "answer": "Alpaca Socks",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Sponsors",
+    "text": "Das war das erste Produkt das bei Bitrefill gegen Bitcoin angeboten wurde",
+    "choices": [
+      "Socken",
+      "Handyguthaben",
+      "Miner",
+      "VPN"
+    ],
+    "answer": "Handyguthaben",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Sponsors",
+    "text": "In diesem Jahr habe ich den SEEDOR Reddit Account registriert",
+    "choices": [
+      "2009",
+      "2015",
+      "2020",
+      "2021"
+    ],
+    "answer": "2009",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Sponsors",
+    "text": "In welcher Extremsportart plant der Co-Founder von 21ENERGY in den nächsten Tagen eine noch nie dagewesene Erstleistung?",
+    "choices": [
+      "Apnoe-Tauchen",
+      "Bergsteigen",
+      "Ultra-Marathon",
+      "Wingsuit"
+    ],
+    "answer": "Bergsteigen",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Sponsors",
+    "text": "Die neue Bitbox Nova unterstützt nun endlich welche Geräte?",
+    "choices": [
+      "iOS",
+      "Linux",
+      "Microsoft",
+      "FreeBSD"
+    ],
+    "answer": "iOS",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Mining",
+    "text": "Diese Hashfunktion nutzt Bitcoin im Mining",
+    "choices": [
+      "SHA-1",
+      "SHA-256",
+      "MD5",
+      "RIPEMD-160"
+    ],
+    "answer": "SHA-256",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Mining",
+    "text": "Dies war die bis dato höchste Hashrate im Netzwerk",
+    "choices": [
+      "1 Yottahash/s",
+      "1 Zettahash/s",
+      "1 Exahash/s",
+      "1 Megahash/s"
+    ],
+    "answer": "1 Zettahash/s",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Mining",
+    "text": "Dies ist sowohl der Name eines Mining-Unternehmens als auch ein BIP39 Seedwort",
+    "choices": [
+      "Riot",
+      "Marathon",
+      "Hive",
+      "Iris"
+    ],
+    "answer": "Riot",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Mining",
+    "text": "Dies ist die Einheit der Energieeffizienz eines Miners",
+    "choices": [
+      "J/TH/s",
+      "dB",
+      "W",
+      "EH/s"
+    ],
+    "answer": "J/TH/s",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Mining",
+    "text": "Je mehr dieser Zeichen am Anfang eines Blocks stehen umso schwieriger war es den Block zu finden",
+    "choices": [
+      "Nullen",
+      "Einsen",
+      "Leerzeichen",
+      "Die 6"
+    ],
+    "answer": "Nullen",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Technik",
+    "text": "So häufig kann eine UTXO ausgegeben werden",
+    "choices": [
+      "Beliebig oft",
+      "Nur einmal",
+      "6 mal",
+      "Nie"
+    ],
+    "answer": "Nur einmal",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Technik",
+    "text": "Abgekürzt auch Mempool genannt",
+    "choices": [
+      "Memory Pool",
+      "Meme Pool",
+      "Miner Extracted Money Pool",
+      "Member Pool"
+    ],
+    "answer": "Memory Pool",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Technik",
+    "text": "Ein japanischer Ingenieur namens Masahiro Hara erfand es bei einem Spiel namens Go",
+    "choices": [
+      "Byzantinisches Generäle Problem",
+      "Onion Routing",
+      "Quick Response Codes",
+      "Airgap Technologie"
+    ],
+    "answer": "Quick Response Codes",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Technik",
+    "text": "Dies ist das Netzwerk in welchem ich die Transaktion für eine Lightning Channel Eröffnung tätige",
+    "choices": [
+      "Mainnet",
+      "Rheinnet",
+      "Odernet",
+      "Moselnet"
+    ],
+    "answer": "Mainnet",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Technik",
+    "text": "So viele Blöcke werden in einer Stunde auf der Liquid Bitcoin Blockchain produziert",
+    "choices": [
+      "ca. 6",
+      "Exakt 6",
+      "ca. 60",
+      "Exakt 60"
+    ],
+    "answer": "Exakt 60",
+    "difficulty": "tough"
+  }
+]

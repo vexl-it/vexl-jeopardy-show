@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* @config "./tailwind.config.js"; */
+
+@layer base {
+  body {
+    @apply bg-black text-white;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  button {
+    @apply transition-all duration-300;
+  }
+  
+  /* Mobile touch improvements */
+  .touch-manipulation {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  
+  /* Game board styling */
+  .jeopardy-tile {
+    @apply relative flex items-center justify-center border-2 border-brand-yellow bg-black font-black text-2xl uppercase tracking-wider select-none transition-all duration-200 rounded-xl shadow-lg;
+    font-family: inherit;
+    min-height: 80px;
+  }
+  
+  .jeopardy-tile:not(.answered):not(.revealed) {
+    @apply text-brand-yellow cursor-pointer hover:bg-gray-900 hover:scale-105 active:scale-95;
+  }
+  
+  .jeopardy-tile.answered {
+    @apply opacity-50 cursor-not-allowed bg-gray-800;
+  }
+  
+  .jeopardy-tile.revealed:not(.answered) {
+    @apply opacity-100;
+  }
+  
+  /* Brand yellow drop shadow */
+  .brand-yellow-shadow {
+    text-shadow: 0 2px 4px rgba(252, 205, 108, 0.5);
+  }
+
+  /* PWA specific styles */
+  @media (display-mode: standalone) {
+    html, body {
+      height: 100vh;
+      height: calc(var(--vh, 1vh) * 100);
+      overflow: hidden;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+  }
+
+  /* iOS specific PWA styles */
+  @supports (-webkit-appearance: none) {
+    .ios-safe-area {
+      padding-top: constant(safe-area-inset-top);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    /* iOS viewport height fix */
+    .full-height {
+      height: 100vh;
+      height: calc(var(--vh, 1vh) * 100);
+    }
+  }
+
+  /* Additional iOS PWA fixes */
+  .ios-fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prevent iOS Safari browser bars on input focus */
+  @media (display-mode: standalone) {
+    input, textarea, select {
+      font-size: 16px !important; /* Prevents zoom on focus */
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+
+    /* Force content to stay within viewport */
+    body {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* Scrollable content areas */
+    .scrollable-content {
+      height: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+}
