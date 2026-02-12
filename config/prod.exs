@@ -8,12 +8,9 @@ import Config
 config :quiz_show, QuizShowWeb.Endpoint,
   cache_static_manifest: "priv/static/cache_manifest.json",
   # Optimize for large audience (1000+ concurrent users)
+  # Note: Bandit doesn't support transport_options (that's Cowboy-specific)
   http: [
-    port: 4000,
-    transport_options: [
-      max_connections: 2000,
-      num_acceptors: 100
-    ]
+    port: 4000
   ],
   # LiveView socket optimizations for conference scale
   live_view: [
