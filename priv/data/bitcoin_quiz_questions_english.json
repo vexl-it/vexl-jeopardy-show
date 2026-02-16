@@ -1174,5 +1174,125 @@
     ],
     "difficulty": "hard",
     "text": "What is the locktime field used for in Bitcoin transactions?"
+  },
+  {
+    "category": "Bitcoin Basics",
+    "text": "What is the maximum supply of Bitcoin?",
+    "choices": [
+      "100 million",
+      "21 million",
+      "18 million",
+      "Unlimited"
+    ],
+    "answer": "21 million",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Bitcoin Basics",
+    "text": "Who published the Bitcoin whitepaper?",
+    "choices": [
+      "Hal Finney",
+      "Nick Szabo",
+      "Satoshi Nakamoto",
+      "Adam Back"
+    ],
+    "answer": "Satoshi Nakamoto",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Bitcoin Basics",
+    "text": "What year was the Bitcoin whitepaper published?",
+    "choices": [
+      "2007",
+      "2008",
+      "2009",
+      "2010"
+    ],
+    "answer": "2008",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Bitcoin Basics",
+    "text": "What is the name of the first block in the Bitcoin blockchain?",
+    "choices": [
+      "Block Zero",
+      "The Origin Block",
+      "The Genesis Block",
+      "The Foundation Block"
+    ],
+    "answer": "The Genesis Block",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Bitcoin Basics",
+    "text": "Approximately how often is a new Bitcoin block mined?",
+    "choices": [
+      "Every 2 minutes",
+      "Every 5 minutes",
+      "Every 10 minutes",
+      "Every 30 minutes"
+    ],
+    "answer": "Every 10 minutes",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Bitcoin Basics",
+    "text": "What famous message did Satoshi embed in the Genesis Block?",
+    "choices": [
+      "Hello World",
+      "Chancellor on brink of second bailout for banks",
+      "In code we trust",
+      "The revolution begins"
+    ],
+    "answer": "Chancellor on brink of second bailout for banks",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Bitcoin Basics",
+    "text": "How many satoshis are in one Bitcoin?",
+    "choices": [
+      "1 million",
+      "10 million",
+      "100 million",
+      "1 billion"
+    ],
+    "answer": "100 million",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Bitcoin Basics",
+    "text": "What happens to the Bitcoin block reward approximately every 4 years?",
+    "choices": [
+      "It doubles",
+      "It gets halved",
+      "It stays the same",
+      "It increases by 10%"
+    ],
+    "answer": "It gets halved",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Bitcoin Basics",
+    "text": "What was the block reward when Bitcoin first launched in 2009?",
+    "choices": [
+      "25 BTC",
+      "100 BTC",
+      "12.5 BTC",
+      "50 BTC"
+    ],
+    "answer": "50 BTC",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Bitcoin Basics",
+    "text": "What cryptographic hash function does Bitcoin proof-of-work use?",
+    "choices": [
+      "SHA-512",
+      "SHA-256",
+      "MD5",
+      "Keccak-256"
+    ],
+    "answer": "SHA-256",
+    "difficulty": "tough"
   }
 ]
