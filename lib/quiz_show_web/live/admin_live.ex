@@ -452,9 +452,9 @@ defmodule QuizShowWeb.AdminLive do
   end
 
   # Game Management Event Handlers
-  def handle_event("create_game", %{"game" => game_params}, socket) do
+  def handle_event("create_game", params, socket) do
     host_id = "admin"
-    host_password = game_params["host_password"] || "admin123"
+    host_password = params["game_host_password"] || params["game"]["host_password"] || "admin123"
 
     # Use current game_settings from admin panel
     game_settings = socket.assigns.game_settings

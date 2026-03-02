@@ -604,9 +604,9 @@
                   <img src="/images/white-glasses.svg" alt="Games" class="h-7" /> Game Management
                 </h2>
                 <button
-                  disabled
-                  class="px-6 py-3 bg-gray-500 text-gray-300 font-bold rounded-xl cursor-not-allowed opacity-50 shadow-lg"
-                  title="Game creation is currently disabled"
+                  phx-click="create_game"
+                  phx-value-game_host_password="admin123"
+                  class="px-6 py-3 bg-brand-yellow text-black font-bold rounded-xl hover:bg-yellow-400 transition-colors shadow-lg"
                 >
                   + Create Game
                 </button>
