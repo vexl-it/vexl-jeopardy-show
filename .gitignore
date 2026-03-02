@@ -42,7 +42,6 @@ npm-debug.log
 .vscode/dryrun.log
 .vscode/targets.log
 
-fly*
 
 # Mnesia database files
 Mnesia.*

@@ -1,0 +1,24 @@
+app = "vexl-jeopardy-show"
+primary_region = "fra"
+
+[env]
+MNESIA_DIR = "/app/mnesia_data"
+PHX_HOST = "vexl-jeopardy-show.fly.dev"
+PHX_SERVER = "true"
+
+[http_service]
+auto_start_machines = true
+auto_stop_machines = "suspend"
+force_https = true
+internal_port = 4000
+min_machines_running = 0
+processes = ["app"]
+
+[[mounts]]
+destination = "/app/mnesia_data"
+source = "mnesia_data"
+
+[[vm]]
+cpu_kind = "shared"
+cpus = 1
+memory = "512mb"
