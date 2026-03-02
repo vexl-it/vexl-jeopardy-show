@@ -6,9 +6,15 @@ defmodule QuizShow.Seed do
   alias QuizShow.{Database, Questions, MasterData}
   require Logger
 
-  defp load_bitcoin_questions_file do
+  @question_files [
+    "bitcoin_quiz_questions_english.json",
+    "bitcoin_quiz_questions_czech.json",
+    "bitcoin_quiz_questions_italian.json",
+    "bitcoin_quiz_questions_german.json"
+  ]
+
+  defp load_questions_file(filename) do
     # Try multiple approaches to load the questions file
-    filename = "bitcoin_quiz_questions.json"
 
     # Method 1: Try using Application.app_dir which is most reliable for releases
     app_priv_path = Path.join([Application.app_dir(:quiz_show, "priv"), "data", filename])
@@ -83,21 +89,35 @@ defmodule QuizShow.Seed do
     # Logger.info("Starting database seeding...")
     Database.init()
 
-    # Load Bitcoin quiz questions into master data (will check for duplicates automatically)
-    case load_bitcoin_questions_file() do
-      {:ok, content} ->
-        case Jason.decode(content) do
-          {:ok, questions_data} ->
-            import_bitcoin_questions_to_master_data(questions_data)
+    # Load all question files (English, Czech, Italian)
+    results =
+      Enum.map(@question_files, fn filename ->
+        case load_questions_file(filename) do
+          {:ok, content} ->
+            case Jason.decode(content) do
+              {:ok, questions_data} ->
+                Logger.info("Importing questions from #{filename}...")
+                import_bitcoin_questions_to_master_data(questions_data)
+
+              {:error, reason} ->
+                Logger.error("Failed to decode JSON from #{filename}: #{inspect(reason)}")
+                {:error, :invalid_json}
+            end
 
           {:error, reason} ->
-            Logger.error("Failed to decode JSON: #{inspect(reason)}")
-            {:error, :invalid_json}
+            Logger.error("Failed to load #{filename}: #{inspect(reason)}")
+            {:error, :file_not_found}
         end
+      end)
 
-      {:error, reason} ->
-        Logger.error("Failed to load Bitcoin questions file: #{inspect(reason)}")
-        {:error, :file_not_found}
+    errors = Enum.filter(results, &match?({:error, _}, &1))
+
+    if errors == [] do
+      Logger.info("Successfully imported all question files!")
+      {:ok, results}
+    else
+      Logger.warning("Some question files failed to import: #{inspect(errors)}")
+      {:partial, results}
     end
   end
 
@@ -432,7 +452,7 @@ defmodule QuizShow.Seed do
     # Define category order for consistent display
     # Priority given to categories with most questions for game grid requirements
     category_order = %{
-      # English categories
+      # English categories (1-20)
       "History" => 1,
       "General" => 2,
       "BIPs" => 3,
@@ -444,21 +464,36 @@ defmodule QuizShow.Seed do
       "Lightning" => 9,
       "Ordinals" => 10,
       "Protocol" => 11,
-      # German categories
-      # History
-      "Geschichte" => 1,
-      # General
-      "Allgemein" => 2,
-      # Technical
-      "Technik" => 4,
-      # Cryptography
-      "Kryptographie" => 5,
-      # Economics/Price
-      "Preis" => 7,
-      # Legends
-      "Legends" => 12,
-      # Sponsors
-      "Sponsors" => 13
+      "Bitcoin Basics" => 12,
+      # German categories (21-40)
+      "Geschichte" => 21,
+      "Allgemein" => 22,
+      "Technik" => 24,
+      "Kryptographie" => 25,
+      "Preis" => 27,
+      "Legends" => 33,
+      "Sponsors" => 34,
+      # Czech categories (41-60)
+      "Historie" => 41,
+      "Obecné" => 42,
+      "BIPy" => 43,
+      "Technické" => 44,
+      "Kryptografie" => 45,
+      "Bezpečnost" => 46,
+      "Ekonomie" => 47,
+      "Těžba" => 48,
+      "Základy Bitcoinu" => 52,
+      "Protokol" => 51,
+      # Italian categories (61-80)
+      "Storia" => 61,
+      "Generale" => 62,
+      "BIP" => 63,
+      "Tecnico" => 64,
+      "Crittografia" => 65,
+      "Sicurezza" => 66,
+      "Economia" => 67,
+      "Fondamenti Bitcoin" => 72,
+      "Protocollo" => 71
     }
 
     Map.get(category_order, category_name, 99)

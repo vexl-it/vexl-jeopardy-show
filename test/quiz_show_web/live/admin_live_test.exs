@@ -2,6 +2,8 @@ defmodule QuizShowWeb.AdminLiveTest do
   use QuizShowWeb.ConnCase
   import Phoenix.LiveViewTest
 
+  @admin_password Application.compile_env(:quiz_show, :admin_password, "changeme")
+
   describe "AdminLive" do
     test "mounts successfully without authentication", %{conn: conn} do
       {:ok, _view, html} = live(conn, "/admin")
@@ -17,7 +19,7 @@ defmodule QuizShowWeb.AdminLiveTest do
       # Authenticate with admin password
       html =
         view
-        |> form("#form", %{password: "P2Pnokyc"})
+        |> form("#form", %{password: @admin_password})
         |> render_submit()
 
       # Should now show admin panel
@@ -31,7 +33,7 @@ defmodule QuizShowWeb.AdminLiveTest do
 
       # Authenticate
       view
-      |> form("#form", %{password: "P2Pnokyc"})
+      |> form("#form", %{password: @admin_password})
       |> render_submit()
 
       # Switch to questions tab
@@ -55,7 +57,7 @@ defmodule QuizShowWeb.AdminLiveTest do
 
       # Authenticate
       view
-      |> form("#form", %{password: "P2Pnokyc"})
+      |> form("#form", %{password: @admin_password})
       |> render_submit()
 
       # Check for navigation tabs

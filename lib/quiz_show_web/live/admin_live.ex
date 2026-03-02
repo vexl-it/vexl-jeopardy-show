@@ -5,8 +5,6 @@ defmodule QuizShowWeb.AdminLive do
   alias QuizShow.Questions
   alias QuizShow.MasterData
 
-  @admin_password "P2Pnokyc"
-
   @impl true
   def mount(_params, _session, socket) do
     socket =
@@ -63,11 +61,12 @@ defmodule QuizShowWeb.AdminLive do
 
   @impl true
   def handle_event("authenticate", %{"password" => password}, socket) do
-    if password == @admin_password do
+    if password == admin_password() do
       socket =
         socket
         |> assign(:authenticated, true)
         |> assign(:password, "")
+        |> load_tab_data()
 
       {:noreply, socket}
     else
@@ -84,14 +83,7 @@ defmodule QuizShowWeb.AdminLive do
     socket =
       socket
       |> assign(:current_tab, tab)
-      |> then(fn socket ->
-        # Refresh JSON files when switching to settings tab
-        if tab == "settings" do
-          assign(socket, :available_json_files, list_json_files())
-        else
-          socket
-        end
-      end)
+      |> load_tab_data()
 
     {:noreply, socket}
   end
@@ -172,63 +164,54 @@ defmodule QuizShowWeb.AdminLive do
   end
 
   def handle_event("load_data", _params, socket) do
-    # Load admin data when switching tabs
-    socket =
-      case socket.assigns.current_tab do
-        "games" ->
-          # Load all games with enhanced data
-          case Games.list_active_games() do
-            {:ok, games} ->
-              enhanced_games =
-                Enum.map(games, fn game ->
-                  player_count = count_players_for_game(game.id)
-                  Map.put(game, :player_count, player_count)
-                end)
+    {:noreply, load_tab_data(socket)}
+  end
 
-              assign(socket, :games, enhanced_games)
+  defp load_tab_data(socket) do
+    case socket.assigns.current_tab do
+      "games" ->
+        case Games.list_active_games() do
+          {:ok, games} ->
+            enhanced_games =
+              Enum.map(games, fn game ->
+                player_count = count_players_for_game(game.id)
+                Map.put(game, :player_count, player_count)
+              end)
 
-            _ ->
-              assign(socket, :games, [])
-          end
+            assign(socket, :games, enhanced_games)
 
-        "categories" ->
-          # Load all master categories with stats
+          _ ->
+            assign(socket, :games, [])
+        end
+
+      "categories" ->
+        case MasterData.list_master_categories() do
+          {:ok, categories} ->
+            enhanced_categories = add_category_stats(categories)
+            assign(socket, :categories, enhanced_categories)
+
+          _ ->
+            assign(socket, :categories, [])
+        end
+
+      "questions" ->
+        load_master_questions_data(socket)
+
+      "stats" ->
+        load_comprehensive_stats(socket)
+
+      "settings" ->
+        socket =
           case MasterData.list_master_categories() do
-            {:ok, categories} ->
-              enhanced_categories = add_category_stats(categories)
-              assign(socket, :categories, enhanced_categories)
-
-            _ ->
-              assign(socket, :categories, [])
+            {:ok, categories} -> assign(socket, :categories, categories)
+            _ -> assign(socket, :categories, [])
           end
 
-        "questions" ->
-          # Load all master questions
-          socket = load_master_questions_data(socket)
-          socket
+        assign(socket, :available_json_files, list_json_files())
 
-        "stats" ->
-          # Load comprehensive statistics
-          socket = load_comprehensive_stats(socket)
-          socket
-
-        "settings" ->
-          # Load settings and master categories for the settings tab
-          socket =
-            case MasterData.list_master_categories() do
-              {:ok, categories} -> assign(socket, :categories, categories)
-              _ -> assign(socket, :categories, [])
-            end
-
-          # Load available JSON files
-          socket = assign(socket, :available_json_files, list_json_files())
-          socket
-
-        _ ->
-          socket
-      end
-
-    {:noreply, socket}
+      _ ->
+        socket
+    end
   end
 
   # Category management event handlers
@@ -1364,4 +1347,6 @@ defmodule QuizShowWeb.AdminLive do
 
   defp load_questions_from_data(_),
     do: {:error, "Invalid data format - expected list of questions"}
+
+  defp admin_password, do: Application.get_env(:quiz_show, :admin_password, "changeme")
 end

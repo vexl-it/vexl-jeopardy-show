@@ -20,6 +20,9 @@ if System.get_env("PHX_SERVER") do
   config :quiz_show, QuizShowWeb.Endpoint, server: true
 end
 
+# Admin password for the admin panel (defaults to "changeme" if not set)
+config :quiz_show, :admin_password, System.get_env("ADMIN_PASSWORD") || "changeme"
+
 if config_env() == :prod do
   # database_url =
   #   System.get_env("DATABASE_URL") ||

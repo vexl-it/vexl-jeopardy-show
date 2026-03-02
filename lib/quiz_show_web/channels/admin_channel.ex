@@ -2,11 +2,9 @@ defmodule QuizShowWeb.AdminChannel do
   use QuizShowWeb, :channel
   require Logger
 
-  @admin_password "P2Pnokyc"
-
   @impl true
   def join("admin:questions", %{"password" => password}, socket) do
-    if password == @admin_password do
+    if password == admin_password() do
       # Logger.info("Admin joined questions channel")
       {:ok, socket}
     else
@@ -16,7 +14,7 @@ defmodule QuizShowWeb.AdminChannel do
   end
 
   def join("admin:categories", %{"password" => password}, socket) do
-    if password == @admin_password do
+    if password == admin_password() do
       # Logger.info("Admin joined categories channel")
       {:ok, socket}
     else
@@ -66,4 +64,6 @@ defmodule QuizShowWeb.AdminChannel do
   def handle_out(_event, _payload, socket) do
     {:noreply, socket}
   end
+
+  defp admin_password, do: Application.get_env(:quiz_show, :admin_password, "changeme")
 end

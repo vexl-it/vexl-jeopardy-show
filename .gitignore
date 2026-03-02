@@ -43,3 +43,6 @@ npm-debug.log
 .vscode/targets.log
 
 fly*
+
+# Mnesia database files
+Mnesia.*

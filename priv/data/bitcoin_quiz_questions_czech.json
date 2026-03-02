@@ -1,0 +1,1298 @@
+[
+  {
+    "category": "Historie",
+    "text": "Jaká byla první známá komerční transakce pomocí Bitcoinu?",
+    "choices": [
+      "Káva ve Starbucks",
+      "10 000 BTC za 2 pizzy",
+      "Počítačový hardware",
+      "Nákup auta"
+    ],
+    "answer": "10 000 BTC za 2 pizzy",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Historie",
+    "text": "V kterém roce byl publikován Bitcoin whitepaper?",
+    "choices": [
+      "2007",
+      "2008",
+      "2009",
+      "2010"
+    ],
+    "answer": "2008",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Historie",
+    "text": "Jaké bylo téma první reakce na Satoshiho, když zveřejnil whitepaper na mailing listu Cypherpunků?",
+    "choices": [
+      "HFSP",
+      "Craig Wright?",
+      "Tohle neškáluje",
+      "Tohle nebude fungovat"
+    ],
+    "answer": "Tohle nebude fungovat",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Historie",
+    "text": "Genesis blok byl vytěžen 3. ledna 2009, kdy byl vytěžen 2. blok?",
+    "choices": [
+      "O 6 sekund později",
+      "O 6 minut později",
+      "O 6 dní později",
+      "O 6 týdnů později"
+    ],
+    "answer": "O 6 dní později",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Historie",
+    "text": "Čím byl významný Bitcoin blok 210 000?",
+    "choices": [
+      "První halving",
+      "Aktivace SegWit",
+      "Největší transakce",
+      "Upgrade sítě"
+    ],
+    "answer": "První halving",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Historie",
+    "text": "V kterém roce cena Bitcoinu poprvé překročila 1 000 $?",
+    "choices": [
+      "2012",
+      "2013",
+      "2014",
+      "2015"
+    ],
+    "answer": "2013",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Historie",
+    "text": "Jaký byl aktivační mechanismus BIP 91 pro SegWit?",
+    "choices": [
+      "User Activated Soft Fork",
+      "Miner Activated Soft Fork",
+      "Hlasování ekonomických uzlů",
+      "Konsenzus vývojářů"
+    ],
+    "answer": "Miner Activated Soft Fork",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Historie",
+    "text": "Kdo byl prvním zaznamenaným příjemcem Bitcoin transakce od Satoshiho Nakamota?",
+    "choices": [
+      "Nick Szabo",
+      "Hal Finney",
+      "Gavin Andresen",
+      "Adam Back"
+    ],
+    "answer": "Hal Finney",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Historie",
+    "text": "V kterém roce Bitcoin poprvé dosáhl parity s americkým dolarem?",
+    "choices": [
+      "2010",
+      "2011",
+      "2012",
+      "2013"
+    ],
+    "answer": "2011",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Historie",
+    "text": "Jaká byla maximální velikost bloku před upgradem SegWit?",
+    "choices": [
+      "1 MB",
+      "2 MB",
+      "4 MB",
+      "8 MB"
+    ],
+    "answer": "1 MB",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Obecné",
+    "text": "Jaký je maximální počet Bitcoinů, který bude existovat?",
+    "choices": [
+      "19 milionů",
+      "20 milionů",
+      "21 milionů",
+      "22 milionů"
+    ],
+    "answer": "21 milionů",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Obecné",
+    "text": "Jak se nazývá nejmenší jednotka Bitcoinu?",
+    "choices": [
+      "Finney",
+      "Satoshi",
+      "Wei",
+      "Milli"
+    ],
+    "answer": "Satoshi",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Obecné",
+    "text": "Přibližně jak často se vytěží nový Bitcoin blok?",
+    "choices": [
+      "Každých 5 minut",
+      "Každých 10 minut",
+      "Každých 15 minut",
+      "Každých 20 minut"
+    ],
+    "answer": "Každých 10 minut",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Obecné",
+    "text": "Co se stane s obtížností těžby Bitcoinu každých 2016 bloků?",
+    "choices": [
+      "Vždy roste",
+      "Vždy klesá",
+      "Přizpůsobí se podle času bloků",
+      "Resetuje se na výchozí hodnotu"
+    ],
+    "answer": "Přizpůsobí se podle času bloků",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Obecné",
+    "text": "Jaká byla největší transakce v historii?",
+    "choices": [
+      "5 000 BTC",
+      "50 000 BTC",
+      "500 000 BTC",
+      "5 000 000 BTC"
+    ],
+    "answer": "500 000 BTC",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Obecné",
+    "text": "Jaký je význam pravidla 6 potvrzení u Bitcoinu?",
+    "choices": [
+      "Zákonný požadavek",
+      "Bezpečnostní doporučení",
+      "Technické omezení",
+      "Standard burz"
+    ],
+    "answer": "Bezpečnostní doporučení",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Obecné",
+    "text": "Které z následujících NENÍ BIP39 seed slovo?",
+    "choices": [
+      "Kangaroo",
+      "Negatives",
+      "Umberella",
+      "Tortoise"
+    ],
+    "answer": "Umberella",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Obecné",
+    "text": "Kdyby každý člověk na Zemi vlastnil stejné množství Bitcoinu, kolik satoshi by to přibližně bylo?",
+    "choices": [
+      "26 000 Sats",
+      "260 000 Sats",
+      "2 600 000 Sats",
+      "26 000 000 Sats"
+    ],
+    "answer": "260 000 Sats",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Obecné",
+    "text": "Kolik on-chain transakcí proběhlo od roku 2009?",
+    "choices": [
+      "1 milion",
+      "10 milionů",
+      "110 milionů",
+      "1 miliarda"
+    ],
+    "answer": "110 milionů",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Obecné",
+    "text": "Jaká je přibližná spotřeba energie sítě Bitcoin ve srovnání s malou zemí?",
+    "choices": [
+      "Podobná jako Dánsko",
+      "Podobná jako Argentina",
+      "Podobná jako Lucembursko",
+      "Podobná jako Norsko"
+    ],
+    "answer": "Podobná jako Argentina",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Obecné",
+    "text": "Jaký je vztah mezi časem bloku Bitcoinu a úpravou obtížnosti?",
+    "choices": [
+      "Nepřímo úměrný",
+      "Přímo úměrný",
+      "Žádný vztah",
+      "Exponenciální vztah"
+    ],
+    "answer": "Nepřímo úměrný",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Obecné",
+    "text": "Kolik Bitcoin adres je teoreticky možných?",
+    "choices": [
+      "2^160",
+      "2^256",
+      "2^128",
+      "Nekonečně"
+    ],
+    "answer": "2^160",
+    "difficulty": "hard"
+  },
+  {
+    "category": "BIPy",
+    "text": "BIP 39 standardizuje jaký aspekt Bitcoinu?",
+    "choices": [
+      "Mnemotechnické seed fráze",
+      "Multi-signature",
+      "Platební kanály",
+      "Velikost bloku"
+    ],
+    "answer": "Mnemotechnické seed fráze",
+    "difficulty": "easy"
+  },
+  {
+    "category": "BIPy",
+    "text": "Co standardizuje BIP 21?",
+    "choices": [
+      "Platební URI",
+      "Formáty peněženek",
+      "Těžební protokoly",
+      "Síťové zprávy"
+    ],
+    "answer": "Platební URI",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "BIPy",
+    "text": "Co primárně řeší BIP 141 (SegWit)?",
+    "choices": [
+      "Tvárnost transakcí",
+      "Limit velikosti bloku",
+      "Problémy se soukromím",
+      "Centralizace těžby"
+    ],
+    "answer": "Tvárnost transakcí",
+    "difficulty": "medium"
+  },
+  {
+    "category": "BIPy",
+    "text": "Co zavádí BIP 32 pro zlepšení bezpečnosti a organizace Bitcoin peněženek?",
+    "choices": [
+      "2MB bloky",
+      "HD peněženky",
+      "Odolnost vůči ASIC",
+      "Rychlá synchronizace"
+    ],
+    "answer": "HD peněženky",
+    "difficulty": "medium"
+  },
+  {
+    "category": "BIPy",
+    "text": "BIP 44 definuje strukturu pro co?",
+    "choices": [
+      "Derivační cesty HD peněženek",
+      "Formáty transakcí",
+      "Hlavičky bloků",
+      "Těžební algoritmy"
+    ],
+    "answer": "Derivační cesty HD peněženek",
+    "difficulty": "medium"
+  },
+  {
+    "category": "BIPy",
+    "text": "Co znamená zkratka BIP?",
+    "choices": [
+      "Basic Instinct Proposition",
+      "Bank in Prague",
+      "Biscuits in Tea",
+      "Bitcoin Improvement Proposal"
+    ],
+    "answer": "Bitcoin Improvement Proposal",
+    "difficulty": "medium"
+  },
+  {
+    "category": "BIPy",
+    "text": "Zavedení Taprootu, zaměřeného na zlepšení soukromí a efektivity Bitcoinu, bylo navrženo v kterém BIPu?",
+    "choices": [
+      "BIP 32",
+      "BIP 340",
+      "BIP 142",
+      "BIP 141"
+    ],
+    "answer": "BIP 340",
+    "difficulty": "medium"
+  },
+  {
+    "category": "BIPy",
+    "text": "Který základní BIP stanovuje standardizovaný proces pro navrhování a implementaci vylepšení Bitcoinu?",
+    "choices": [
+      "BIP 1",
+      "BIP 32",
+      "BIP 141",
+      "BIP 100"
+    ],
+    "answer": "BIP 1",
+    "difficulty": "medium"
+  },
+  {
+    "category": "BIPy",
+    "text": "Který BIP zavedl koncept verzových bajtů v Bitcoin adresách?",
+    "choices": [
+      "BIP 13",
+      "BIP 16",
+      "BIP 173",
+      "BIP 350"
+    ],
+    "answer": "BIP 13",
+    "difficulty": "tough"
+  },
+  {
+    "category": "BIPy",
+    "text": "Čím se zabývá BIP 91?",
+    "choices": [
+      "Aktivace SegWit",
+      "Lightning Network",
+      "Taproot upgrade",
+      "Zvětšení velikosti bloku"
+    ],
+    "answer": "Aktivace SegWit",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Technické",
+    "text": "Co je vstup Bitcoin transakce?",
+    "choices": [
+      "Nová Bitcoin adresa",
+      "Odkaz na předchozí výstup",
+      "Odměna za těžbu",
+      "Síťový poplatek"
+    ],
+    "answer": "Odkaz na předchozí výstup",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Technické",
+    "text": "K čemu slouží pole witness v SegWit transakcích?",
+    "choices": [
+      "Ukládá podpisy odděleně",
+      "Umožňuje smart kontrakty",
+      "Zmenšuje velikost bloku",
+      "Zlepšuje soukromí"
+    ],
+    "answer": "Ukládá podpisy odděleně",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Technické",
+    "text": "Co dělá OP_CHECKSIG v Bitcoin skriptu?",
+    "choices": [
+      "Vytváří podpis",
+      "Ověřuje digitální podpis",
+      "Hashuje data transakce",
+      "Validuje hlavičky bloků"
+    ],
+    "answer": "Ověřuje digitální podpis",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Technické",
+    "text": "Jaká je aktuální odměna za Bitcoin blok po halvingu v roce 2024?",
+    "choices": [
+      "6,25 BTC",
+      "3,125 BTC",
+      "1,5625 BTC",
+      "12,5 BTC"
+    ],
+    "answer": "3,125 BTC",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Technické",
+    "text": "Jaká je maximální hloubka rekurze pro vyhodnocení Bitcoin Scriptu?",
+    "choices": [
+      "100",
+      "201",
+      "520",
+      "1000"
+    ],
+    "answer": "201",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Technické",
+    "text": "K čemu slouží pole verze v Bitcoin transakcích?",
+    "choices": [
+      "Řazení transakcí",
+      "Výpočet poplatků",
+      "Výběr pravidel protokolu",
+      "Ověření bloku"
+    ],
+    "answer": "Výběr pravidel protokolu",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Technické",
+    "text": "K čemu slouží sekvenční čísla v Bitcoin transakcích?",
+    "choices": [
+      "Řazení transakcí",
+      "Replace-by-fee a časové zámky",
+      "Výpočet poplatků",
+      "Indexování bloků"
+    ],
+    "answer": "Replace-by-fee a časové zámky",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Technické",
+    "text": "Jaká je maximální velikost skriptu pro standardní Bitcoin transakci?",
+    "choices": [
+      "520 bajtů",
+      "1 650 bajtů",
+      "10 000 bajtů",
+      "Bez limitu"
+    ],
+    "answer": "10 000 bajtů",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Technické",
+    "text": "K čemu se používá pole nonce v hlavičce Bitcoin bloku?",
+    "choices": [
+      "Počet transakcí",
+      "Obtížnost těžby",
+      "Proof of Work",
+      "Časové razítko bloku"
+    ],
+    "answer": "Proof of Work",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Technické",
+    "text": "Jaký je maximální počet operací podpisu (sigops) povolených na blok?",
+    "choices": [
+      "20 000",
+      "80 000",
+      "160 000",
+      "320 000"
+    ],
+    "answer": "80 000",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Kryptografie",
+    "text": "Co znamená zkratka ECDSA v kontextu Bitcoinu?",
+    "choices": [
+      "Electronic Digital Signature Algorithm",
+      "Elliptic Curve Digital Signature Algorithm",
+      "Enhanced Cryptographic Digital Standard Algorithm",
+      "Encrypted Data Signature Authentication"
+    ],
+    "answer": "Elliptic Curve Digital Signature Algorithm",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Kryptografie",
+    "text": "K čemu slouží obnova veřejného klíče v Bitcoinu?",
+    "choices": [
+      "Rychlejší ověření",
+      "Menší velikost transakce",
+      "Vyšší bezpečnost",
+      "Optimalizace sítě"
+    ],
+    "answer": "Menší velikost transakce",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Kryptografie",
+    "text": "Jaký kryptografický primitiv se používá pro Merkleův strom v Bitcoinu?",
+    "choices": [
+      "SHA-1",
+      "Dvojitý SHA-256",
+      "RIPEMD-160",
+      "ECDSA"
+    ],
+    "answer": "Dvojitý SHA-256",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Kryptografie",
+    "text": "Jaká kryptografická technika umožňuje Bitcoinu komprimovat veřejné klíče z 65 bajtů na 33 bajtů?",
+    "choices": [
+      "Komprese bodu eliptické křivky",
+      "SHA-256 hashování",
+      "Base58 kódování",
+      "Optimalizace Merkleova stromu"
+    ],
+    "answer": "Komprese bodu eliptické křivky",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Kryptografie",
+    "text": "Jaká je délka soukromého klíče Bitcoinu v bitech?",
+    "choices": [
+      "128 bitů",
+      "160 bitů",
+      "256 bitů",
+      "512 bitů"
+    ],
+    "answer": "256 bitů",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Kryptografie",
+    "text": "Jaký je význam toho, že křivka secp256k1 má kofaktor 1?",
+    "choices": [
+      "Rychlejší výpočet",
+      "Žádné útoky podskupin",
+      "Menší klíče",
+      "Lepší náhodnost"
+    ],
+    "answer": "Žádné útoky podskupin",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Kryptografie",
+    "text": "Jakou kryptografickou hashovací funkci používá Bitcoin pro těžbu?",
+    "choices": [
+      "SHA-1",
+      "SHA-256",
+      "MD5",
+      "RIPEMD-160"
+    ],
+    "answer": "SHA-256",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Kryptografie",
+    "text": "Jakou eliptickou křivku Bitcoin používá pro digitální podpisy?",
+    "choices": [
+      "secp256k1",
+      "secp256r1",
+      "ed25519",
+      "P-256"
+    ],
+    "answer": "secp256k1",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Kryptografie",
+    "text": "K čemu slouží RIPEMD-160 při generování Bitcoin adres?",
+    "choices": [
+      "Těžební algoritmus",
+      "Podepisování transakcí",
+      "Hashování adresy po SHA-256",
+      "Validace bloků"
+    ],
+    "answer": "Hashování adresy po SHA-256",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Kryptografie",
+    "text": "Proč Bitcoin používá dvojitý SHA-256 (SHA-256d) místo jednoduchého SHA-256?",
+    "choices": [
+      "Rychlejší výpočet",
+      "Ochrana proti útokům rozšířením délky",
+      "Menší výstup hashe",
+      "Lepší distribuce náhodnosti"
+    ],
+    "answer": "Ochrana proti útokům rozšířením délky",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Bezpečnost",
+    "text": "Jaký je hlavní účel digitálních podpisů v Bitcoinu?",
+    "choices": [
+      "Rychlejší transakce",
+      "Nižší poplatky",
+      "Prokázání vlastnictví",
+      "Menší bloky"
+    ],
+    "answer": "Prokázání vlastnictví",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Bezpečnost",
+    "text": "K čemu slouží úprava obtížnosti Bitcoinu?",
+    "choices": [
+      "Zvýšení bezpečnosti",
+      "Udržení 10minutových bloků",
+      "Snížení spotřeby energie",
+      "Zvýšení rychlosti transakcí"
+    ],
+    "answer": "Udržení 10minutových bloků",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Bezpečnost",
+    "text": "K čemu slouží checkpointy v Bitcoin Core?",
+    "choices": [
+      "Prevence hlubokých reorganizací",
+      "Zrychlení synchronizace",
+      "Snížení úložiště",
+      "Zlepšení soukromí"
+    ],
+    "answer": "Prevence hlubokých reorganizací",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Bezpečnost",
+    "text": "Jakou bezpečnostní vlastnost poskytuje proof-of-work Bitcoinu?",
+    "choices": [
+      "Soukromí",
+      "Neměnnost",
+      "Škálovatelnost",
+      "Energetická účinnost"
+    ],
+    "answer": "Neměnnost",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Bezpečnost",
+    "text": "Jaký je doporučený počet potvrzení pro velké Bitcoin transakce?",
+    "choices": [
+      "1 potvrzení",
+      "3 potvrzení",
+      "6 potvrzení",
+      "12 potvrzení"
+    ],
+    "answer": "6 potvrzení",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Bezpečnost",
+    "text": "Co je útok 51 % v Bitcoinu?",
+    "choices": [
+      "Krádež soukromých klíčů",
+      "Ovládnutí většiny hashovacího výkonu",
+      "Hackování burz",
+      "Prolomení kryptografie"
+    ],
+    "answer": "Ovládnutí většiny hashovacího výkonu",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Bezpečnost",
+    "text": "Co je vektor útoku eclipse v Bitcoinu?",
+    "choices": [
+      "Centralizace těžby",
+      "Izolace v síti",
+      "Krádež soukromého klíče",
+      "Tvárnost transakcí"
+    ],
+    "answer": "Izolace v síti",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Bezpečnost",
+    "text": "Jaká je potenciální zranitelnost kvantového počítání vůči Bitcoinu?",
+    "choices": [
+      "Prolomení transakčních poplatků",
+      "Prolomení kryptografie eliptických křivek",
+      "Prolomení časových razítek bloků",
+      "Prolomení síťových spojení"
+    ],
+    "answer": "Prolomení kryptografie eliptických křivek",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Ekonomie",
+    "text": "Co se stane s příjmy Bitcoin těžařů během halvingu?",
+    "choices": [
+      "Příjmy se zdvojnásobí",
+      "Příjmy zůstanou stejné",
+      "Odměna za blok se sníží na polovinu",
+      "Těžba se zastaví"
+    ],
+    "answer": "Odměna za blok se sníží na polovinu",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Ekonomie",
+    "text": "Jaký ekonomický koncept stojí za trhem poplatků Bitcoinu?",
+    "choices": [
+      "Pevné ceny",
+      "Aukční mechanismus",
+      "Vládní regulace",
+      "Centrální plánování"
+    ],
+    "answer": "Aukční mechanismus",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Ekonomie",
+    "text": "Co se model Stock-to-Flow snaží předpovědět u Bitcoinu?",
+    "choices": [
+      "Objem transakcí",
+      "Obtížnost těžby",
+      "Ocenění ceny",
+      "Adopce sítě"
+    ],
+    "answer": "Ocenění ceny",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Ekonomie",
+    "text": "Jaká je míra inflace Bitcoinu po halvingu v roce 2024?",
+    "choices": [
+      "0 %",
+      "Přibližně 0,8 %",
+      "Přibližně 1,7 %",
+      "Přibližně 3,2 %"
+    ],
+    "answer": "Přibližně 0,8 %",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Ekonomie",
+    "text": "Jaký ekonomický princip představuje mechanismus halvingu Bitcoinu?",
+    "choices": [
+      "Cílování inflace",
+      "Deflační měnová politika",
+      "Keynesiánská ekonomie",
+      "Bankovnictví s částečnými rezervami"
+    ],
+    "answer": "Deflační měnová politika",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Ekonomie",
+    "text": "Jak často dochází k halvingu Bitcoinu?",
+    "choices": [
+      "Každé 2 roky",
+      "Každé 4 roky",
+      "Každých 6 let",
+      "Každých 210 000 bloků"
+    ],
+    "answer": "Každých 210 000 bloků",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Ekonomie",
+    "text": "Co je Lindyho efekt ve vztahu k Bitcoinu?",
+    "choices": [
+      "Síťové efekty",
+      "Pravděpodobnost přežití roste s věkem",
+      "Volatilita ceny",
+      "Obtížnost těžby"
+    ],
+    "answer": "Pravděpodobnost přežití roste s věkem",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Ekonomie",
+    "text": "Jaký ekonomický princip dělá Bitcoin hodnotným?",
+    "choices": [
+      "Neomezená nabídka",
+      "Podpora centrální banky",
+      "Digitální vzácnost",
+      "Vládní mandát"
+    ],
+    "answer": "Digitální vzácnost",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Těžba",
+    "text": "Jaký typ hardwaru se dnes primárně používá pro těžbu Bitcoinu?",
+    "choices": [
+      "CPU",
+      "GPU",
+      "FPGA",
+      "ASIC"
+    ],
+    "answer": "ASIC",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Těžba",
+    "text": "Co se stane s obtížností těžby, pokud se bloky těží příliš rychle?",
+    "choices": [
+      "Obtížnost klesne",
+      "Obtížnost vzroste",
+      "Obtížnost zůstane stejná",
+      "Těžba se dočasně zastaví"
+    ],
+    "answer": "Obtížnost vzroste",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Těžba",
+    "text": "Jaký konsenzuální algoritmus Bitcoin používá?",
+    "choices": [
+      "Proof of Stake",
+      "Proof of Work",
+      "Delegated Proof of Stake",
+      "Proof of Authority"
+    ],
+    "answer": "Proof of Work",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Těžba",
+    "text": "Jaký je cílový čas bloku pro Bitcoin?",
+    "choices": [
+      "1 minuta",
+      "5 minut",
+      "10 minut",
+      "15 minut"
+    ],
+    "answer": "10 minut",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Těžba",
+    "text": "K čemu slouží pole extraNonce v těžbě Bitcoinu?",
+    "choices": [
+      "Rozšíření prostoru hashů",
+      "Zvýšení bezpečnosti",
+      "Snížení spotřeby energie",
+      "Umožnění poolové těžby"
+    ],
+    "answer": "Rozšíření prostoru hashů",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Těžba",
+    "text": "Jaká je současná struktura odměn za těžbu Bitcoinu?",
+    "choices": [
+      "Fixních 50 BTC za blok",
+      "Odměna za blok + transakční poplatky",
+      "Pouze transakční poplatky",
+      "Proměnlivá podle obtížnosti"
+    ],
+    "answer": "Odměna za blok + transakční poplatky",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Těžba",
+    "text": "Jaký je význam používání protokolu Stratum těžebními pooly?",
+    "choices": [
+      "Rychlejší šíření bloků",
+      "Efektivní distribuce práce",
+      "Nižší využití šířky pásma",
+      "Lepší bezpečnost"
+    ],
+    "answer": "Efektivní distribuce práce",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Těžba",
+    "text": "Jaký je nejpokročilejší typ hardwaru pro těžbu Bitcoinu?",
+    "choices": [
+      "CPU minery",
+      "GPU minery",
+      "FPGA minery",
+      "ASIC minery"
+    ],
+    "answer": "ASIC minery",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Lightning",
+    "text": "Která z těchto možností NENÍ implementací Lightning Network?",
+    "choices": [
+      "LND",
+      "C-Lightning",
+      "Eclair",
+      "Bitcoin Core"
+    ],
+    "answer": "Bitcoin Core",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Lightning",
+    "text": "K čemu se v Lightning Network používá onion routing?",
+    "choices": [
+      "Rychlejší platby",
+      "Nižší poplatky",
+      "Ochrana soukromí",
+      "Kapacita kanálů"
+    ],
+    "answer": "Ochrana soukromí",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Lightning",
+    "text": "Kdy byl poprvé publikován Lightning whitepaper?",
+    "choices": [
+      "2014",
+      "2015",
+      "2016",
+      "2017"
+    ],
+    "answer": "2015",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Lightning",
+    "text": "Jaká je typická struktura poplatků pro transakce v Lightning Network?",
+    "choices": [
+      "Fixní 1 satoshi",
+      "Procento z částky",
+      "Základní poplatek + sazba za sat",
+      "Bez poplatků"
+    ],
+    "answer": "Základní poplatek + sazba za sat",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Lightning",
+    "text": "Co umožňuje LN-URL v Lightning Network?",
+    "choices": [
+      "Automatizace otevírání kanálů",
+      "Zjednodušené platební toky",
+      "Cross-chain swapy",
+      "Optimalizace směrování"
+    ],
+    "answer": "Zjednodušené platební toky",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Lightning",
+    "text": "Co znamená zkratka HTLC v kontextu Lightning Network?",
+    "choices": [
+      "Hash Time Lock Contract",
+      "High Transfer Low Cost",
+      "Hybrid Transaction Layer Component",
+      "Hash Transfer Lightning Channel"
+    ],
+    "answer": "Hash Time Lock Contract",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Lightning",
+    "text": "K čemu slouží rezerva kanálu v Lightning Network?",
+    "choices": [
+      "Placení poplatků za kanál",
+      "Zajištění, že obě strany mají skin in the game",
+      "Ukládání záložních dat",
+      "Zmenšení velikosti transakce"
+    ],
+    "answer": "Zajištění, že obě strany mají skin in the game",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Lightning",
+    "text": "Jaká je minimální částka Bitcoinu potřebná k otevření kanálu Lightning Network?",
+    "choices": [
+      "1 satoshi",
+      "1000 satoshi",
+      "Žádné minimum",
+      "546 satoshi"
+    ],
+    "answer": "546 satoshi",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Ordinals",
+    "text": "Podle teorie Ordinals, jaký typ satoshi je nejběžnější?",
+    "choices": [
+      "Common",
+      "Uncommon",
+      "Rare",
+      "Epic"
+    ],
+    "answer": "Common",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Ordinals",
+    "text": "Co je proces inscripce u Bitcoin Ordinals?",
+    "choices": [
+      "Těžba nových bloků",
+      "Zápis dat do witness",
+      "Vytváření nových adres",
+      "Validace transakcí"
+    ],
+    "answer": "Zápis dat do witness",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Ordinals",
+    "text": "Co určuje vzácnost satoshi v teorii Ordinals?",
+    "choices": [
+      "Transakční poplatek",
+      "Pozice v bloku",
+      "Obtížnost těžby",
+      "Kdy byl vytěžen"
+    ],
+    "answer": "Kdy byl vytěžen",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Ordinals",
+    "text": "Podle teorie Ordinals Caseyho Rodarmora je první satoshi každé periody úpravy obtížnosti známý jako",
+    "choices": [
+      "Uncommon",
+      "Rare",
+      "Epic",
+      "To je blbost"
+    ],
+    "answer": "Epic",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Ordinals",
+    "text": "Který upgrade Bitcoinu umožnil efektivní fungování Ordinals?",
+    "choices": [
+      "SegWit",
+      "Taproot",
+      "Lightning Network",
+      "P2SH"
+    ],
+    "answer": "Taproot",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Ordinals",
+    "text": "Jaká je maximální velikost dat, která lze zapsat do jednoho Bitcoin Ordinal?",
+    "choices": [
+      "80 bajtů",
+      "4 MB",
+      "1 MB",
+      "Bez limitu"
+    ],
+    "answer": "4 MB",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Ordinals",
+    "text": "Ordinals používají jaký typ Bitcoin skriptu pro ukládání dat?",
+    "choices": [
+      "P2SH",
+      "P2PKH",
+      "P2TR",
+      "P2WPKH"
+    ],
+    "answer": "P2TR",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Protokol",
+    "text": "Co je UTXO v Bitcoinu?",
+    "choices": [
+      "User Transaction eXtended Output",
+      "Unspent Transaction Output",
+      "Universal Transfer eXchange Object",
+      "Unique Transaction eXecution Order"
+    ],
+    "answer": "Unspent Transaction Output",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Protokol",
+    "text": "K čemu slouží BIP 125 (RBF)?",
+    "choices": [
+      "Nahrazení nepotvrzených transakcí",
+      "Snížení transakčních poplatků",
+      "Zrychlení potvrzení",
+      "Prevence double spendingu"
+    ],
+    "answer": "Nahrazení nepotvrzených transakcí",
+    "difficulty": "moderate"
+  },
+  {
+    "category": "Protokol",
+    "text": "K čemu slouží práh prachu (dust threshold) v Bitcoinu?",
+    "choices": [
+      "Výpočet odměny za těžbu",
+      "Prevence spamových výstupů",
+      "Omezení velikosti bloku",
+      "Prioritizace transakcí"
+    ],
+    "answer": "Prevence spamových výstupů",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Protokol",
+    "text": "Jaký je minimální přenosový poplatek v Bitcoinu?",
+    "choices": [
+      "1 sat/byte",
+      "1 sat/vbyte",
+      "10 sats/vbyte",
+      "Žádné minimum"
+    ],
+    "answer": "1 sat/vbyte",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Protokol",
+    "text": "Jaký je význam verze transakce 2 v Bitcoinu?",
+    "choices": [
+      "Umožňuje SegWit",
+      "Podporuje BIP 68 relativní časový zámek",
+      "Zmenšuje velikost transakce",
+      "Zlepšuje bezpečnost"
+    ],
+    "answer": "Podporuje BIP 68 relativní časový zámek",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Protokol",
+    "text": "Jaký je maximální počet vstupů povolených v jedné Bitcoin transakci?",
+    "choices": [
+      "255",
+      "65 535",
+      "4 294 967 295",
+      "Bez limitu v rámci velikosti bloku"
+    ],
+    "answer": "Bez limitu v rámci velikosti bloku",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Protokol",
+    "text": "K čemu se používá pole locktime v Bitcoin transakcích?",
+    "choices": [
+      "Transakční poplatky",
+      "Prevence replay útoků",
+      "Časově zamčené transakce",
+      "Potvrzení bloku"
+    ],
+    "answer": "Časově zamčené transakce",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Základy Bitcoinu",
+    "text": "Jaký je maximální počet Bitcoinů?",
+    "choices": [
+      "100 milionů",
+      "21 milionů",
+      "18 milionů",
+      "Neomezený"
+    ],
+    "answer": "21 milionů",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Základy Bitcoinu",
+    "text": "Kdo publikoval Bitcoin whitepaper?",
+    "choices": [
+      "Hal Finney",
+      "Nick Szabo",
+      "Satoshi Nakamoto",
+      "Adam Back"
+    ],
+    "answer": "Satoshi Nakamoto",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Základy Bitcoinu",
+    "text": "V kterém roce byl publikován Bitcoin whitepaper?",
+    "choices": [
+      "2007",
+      "2008",
+      "2009",
+      "2010"
+    ],
+    "answer": "2008",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Základy Bitcoinu",
+    "text": "Jak se jmenuje první blok v Bitcoin blockchainu?",
+    "choices": [
+      "Blok nula",
+      "Počáteční blok",
+      "Genesis blok",
+      "Základní blok"
+    ],
+    "answer": "Genesis blok",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Základy Bitcoinu",
+    "text": "Přibližně jak často se vytěží nový Bitcoin blok?",
+    "choices": [
+      "Každé 2 minuty",
+      "Každých 5 minut",
+      "Každých 10 minut",
+      "Každých 30 minut"
+    ],
+    "answer": "Každých 10 minut",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Základy Bitcoinu",
+    "text": "Jakou slavnou zprávu vložil Satoshi do Genesis bloku?",
+    "choices": [
+      "Hello World",
+      "Chancellor on brink of second bailout for banks",
+      "In code we trust",
+      "The revolution begins"
+    ],
+    "answer": "Chancellor on brink of second bailout for banks",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Základy Bitcoinu",
+    "text": "Kolik satoshi je v jednom Bitcoinu?",
+    "choices": [
+      "1 milion",
+      "10 milionů",
+      "100 milionů",
+      "1 miliarda"
+    ],
+    "answer": "100 milionů",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Základy Bitcoinu",
+    "text": "Co se stane s odměnou za Bitcoin blok přibližně každé 4 roky?",
+    "choices": [
+      "Zdvojnásobí se",
+      "Sníží se na polovinu",
+      "Zůstane stejná",
+      "Zvýší se o 10 %"
+    ],
+    "answer": "Sníží se na polovinu",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Základy Bitcoinu",
+    "text": "Jaká byla odměna za blok, když byl Bitcoin spuštěn v roce 2009?",
+    "choices": [
+      "25 BTC",
+      "100 BTC",
+      "12,5 BTC",
+      "50 BTC"
+    ],
+    "answer": "50 BTC",
+    "difficulty": "tough"
+  },
+  {
+    "category": "Základy Bitcoinu",
+    "text": "Jakou kryptografickou hashovací funkci používá proof-of-work Bitcoinu?",
+    "choices": [
+      "SHA-512",
+      "SHA-256",
+      "MD5",
+      "Keccak-256"
+    ],
+    "answer": "SHA-256",
+    "difficulty": "tough"
+  }
+]

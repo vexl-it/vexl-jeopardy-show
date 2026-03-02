@@ -59,6 +59,9 @@ defmodule QuizShow.Application do
           {:ok, _result} ->
             Logger.info("Database seeded successfully!")
 
+          {:partial, _result} ->
+            Logger.warning("Database partially seeded (some files may have failed)")
+
           {:error, reason} ->
             Logger.error("Failed to seed database: #{inspect(reason)}")
         end
